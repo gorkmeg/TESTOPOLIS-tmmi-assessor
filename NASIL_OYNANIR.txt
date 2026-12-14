@@ -13,7 +13,7 @@ Oyun dili : İngilizce
 1. OYUNU AÇMA
 --------------------------------------------------------------
 
-Dosyadan : "game" klasöründeki index.html dosyasına çift tıkla.
+Dosyadan : Proje klasöründeki index.html dosyasına çift tıkla.
            Tarayıcıda açılır. content.js aynı klasörde durmalı.
 Linkten  : Takımın paylaştığı linki tarayıcıda aç.
 
