@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KumbaraPay assessor · Direction A preview (case file)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21.5 21.5 29 29' stroke='%23c8312b' stroke-width='4.2' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='11' fill='%23fbf6ea' stroke='%231f2a44' stroke-width='3'/%3E%3Ccircle cx='13' cy='13' r='7.2' fill='%23ffc83d' stroke='%23c98f00' stroke-width='1.4'/%3E%3Crect x='9.2' y='11.9' width='7.6' height='2.2' rx='1.1' fill='%231f2a44'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800;900&family=Special+Elite&display=swap">
+<style>
+/* Direction A · Case file
+   Register: an audit investigation for university students. Serious-cinematic,
+   raw paper finish (grain, tape, ink stamps, hard offset shadows), medium density.
+   Palette: night-desk ink navy (60) · kraft and paper (30) · stamp red + marker yellow (10).
+   Motion: paper slides, stamps thunk, the folder cover opens with the scroll. */
+:root{
+  --desk:#1b2333;--desk2:#26324a;--ink:#1f2a44;--ink2:#46506a;
+  --kraft:#d6b480;--kraft-d:#b8915a;--kraft-e:#9c7744;
+  --paper:#fbf6ea;--paper2:#efe4cc;--line:#d9ccb0;
+  --red:#c8312b;--red-d:#8f1f1a;--marker:#ffe45c;--gold:#ffc83d;
+  --N:#c62828;--P:#ad4707;--L:#1e63d6;--F:#12804a;
+  --type:'Special Elite',ui-monospace,monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--desk);overflow-x:clip}
+h1,h2,h3{margin:0 0 .4em;line-height:1.05;font-weight:900;letter-spacing:-.02em}
+p{margin:0 0 .8em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+.typed{font-family:var(--type);letter-spacing:.02em}
+.ic{width:20px;height:20px;flex:none}
+
+/* preview ribbon */
+.ribbon{background:var(--marker);color:var(--ink);font-weight:700;font-size:14px;text-align:center;padding:8px 12px}
+.ribbon a{font-weight:800}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(27,35,51,.92);backdrop-filter:blur(6px);color:#f3ecdc;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.brand small{font-family:var(--type);font-weight:400;font-size:14px;color:#b9b0a0}
+
+/* buttons: rubber-stamp ink with a hard offset shadow */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:6px;
+  font:800 17px/1 Figtree,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--ink);
+  background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .1s ease-out,box-shadow .1s ease-out}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);transition-duration:50ms}
+.btn.red{background:var(--red);color:#fff;border-color:#0f1626;box-shadow:4px 4px 0 #0f1626}
+.btn.red:hover{box-shadow:5px 5px 0 #0f1626}
+.btn.ghost{background:transparent;color:#f3ecdc;border-color:#f3ecdc;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+
+/* ===== opening: the folder on the night desk ===== */
+.opening{position:relative;height:220vh;background:
+  var(--grain),
+  radial-gradient(ellipse 55% 45% at 50% 42%,rgba(255,224,160,.16),transparent 70%),
+  var(--desk)}
+.pin{position:sticky;top:64px;height:calc(100dvh - 64px);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:18px 16px 20px;overflow:hidden;color:#f3ecdc}
+.dateline{font-family:var(--type);font-size:15px;color:#cfc5b3;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.dateline span{display:inline-flex;align-items:center;gap:6px}
+.stage{perspective:1800px;display:grid;place-items:center;width:100%}
+.folder{--open:0;--shift:37%;position:relative;width:min(720px,92vw);aspect-ratio:1.5;transform-style:preserve-3d;
+  transform:translateX(calc(var(--open)*var(--shift))) scale(calc(1 - var(--open)*.26)) rotateX(calc(14deg - var(--open)*14deg))}
+.f-back,.f-cover{position:absolute;inset:0;border-radius:4px 10px 10px 10px}
+.f-back{background:var(--grain),linear-gradient(180deg,var(--kraft-d),#a8814e);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.f-back::before{content:'';position:absolute;left:0;top:-30px;width:36%;height:34px;border-radius:8px 14px 0 0;background:inherit}
+.f-tab{position:absolute;left:16px;top:-24px;z-index:2;font-family:var(--type);font-size:15px;color:#3b2a12}
+/* the incident sheet inside the folder */
+.sheet{position:absolute;inset:18px 18px 14px 18px;background:var(--grain),var(--paper);border-radius:2px;padding:clamp(14px,3vw,30px);
+  box-shadow:0 2px 0 var(--line),0 8px 18px rgba(0,0,0,.18);color:var(--ink);overflow:hidden}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;font-family:var(--type);font-size:14px}
+.sheet h2{font-size:clamp(24px,3.6vw,42px);max-width:16ch}
+.hl{position:relative;white-space:nowrap}
+.hl::before{content:'';position:absolute;left:-4px;right:-4px;bottom:.05em;height:.55em;background:var(--marker);z-index:-1;border-radius:2px;
+  transform-origin:left;transform:scaleX(var(--hl,1));opacity:.9}
+.hl{z-index:0;isolation:isolate}
+.sheet .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;font-size:clamp(13px,1.4vw,15px)}
+.sheet .rows div{border-top:1px dashed var(--line);padding-top:6px}
+.sheet .rows b{display:block;font-family:var(--type);font-weight:400;font-size:13px;color:var(--ink2)}
+.sev{position:absolute;right:clamp(14px,3vw,30px);bottom:clamp(14px,3vw,28px);transform:rotate(-8deg)}
+/* the front cover */
+.f-cover{transform-origin:left center;transform:rotateY(calc(var(--open) * -172deg));transform-style:preserve-3d}
+.f-front{position:absolute;inset:0;border-radius:4px 10px 10px 10px;backface-visibility:hidden;
+  background:var(--grain),linear-gradient(160deg,#e2c494,var(--kraft) 55%,#c9a46d);box-shadow:inset 0 0 0 1px rgba(80,50,10,.25),0 18px 40px rgba(0,0,0,.45);
+  display:grid;place-items:center;padding:clamp(16px,4vw,40px)}
+.f-front::before{content:'';position:absolute;left:0;top:-30px;width:36%;height:34px;border-radius:8px 14px 0 0;background:inherit}
+.f-front .f-tab{color:#3b2a12}
+.f-back .f-tab{opacity:clamp(0, calc((var(--open) - .5) * 4), 1)}
+.f-inside{position:absolute;inset:0;border-radius:10px 4px 10px 10px;transform:rotateY(180deg);backface-visibility:hidden;background:var(--grain),linear-gradient(200deg,#e8cfa4,#d2ae78);box-shadow:inset 0 0 0 1px rgba(80,50,10,.25);display:grid;place-items:center}
+.f-inside .typed{transform:rotateY(0);color:#6b4f25;font-size:14px;text-align:center;line-height:1.6;opacity:.85}
+.label{background:var(--grain),var(--paper);padding:clamp(14px,2.6vw,26px) clamp(16px,3vw,32px);border-radius:3px;box-shadow:0 3px 0 rgba(80,50,10,.3);
+  transform:rotate(-1.2deg);text-align:left;width:min(470px,100%)}
+.label .k{font-family:var(--type);font-size:14px;color:var(--ink2);display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:10px}
+.label h1{font-size:clamp(34px,6vw,64px);line-height:.92;color:var(--ink);margin:0}
+.label h1 span{display:block;color:var(--red)}
+.label p{font-family:var(--type);font-size:15px;margin:12px 0 0;color:var(--ink2)}
+.stamp{display:inline-block;font-family:var(--type);font-size:clamp(18px,2.6vw,28px);letter-spacing:.12em;color:var(--red);
+  border:4px double var(--red);border-radius:6px;padding:4px 14px;opacity:.88;mix-blend-mode:multiply}
+.cover-stamp{position:absolute;right:clamp(10px,4vw,46px);top:clamp(14px,5vw,52px);transform:rotate(9deg)}
+.clip{position:absolute;left:clamp(30px,8%,70px);top:-22px;width:30px;height:84px}
+.cover-mark{position:absolute;left:clamp(16px,4vw,40px);bottom:clamp(14px,3vw,30px);display:flex;align-items:center;gap:10px;font-family:var(--type);font-size:14px;color:#3b2a12}
+.under{text-align:center;display:grid;gap:14px;justify-items:center}
+.under p{font-size:clamp(17px,1.7vw,20px);color:#efe6d3;margin:0;max-width:44ch}
+.acts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.hint{font-family:var(--type);font-size:14px;color:#b9b0a0;display:inline-flex;gap:8px;align-items:center}
+
+/* ===== evidence board: the route ===== */
+.board{background:var(--grain),radial-gradient(circle at 20% 30%,#b0875a 0 2px,transparent 3px) 0 0/34px 34px,#a57f52;padding:clamp(34px,5vw,56px) 0 clamp(40px,5vw,64px);
+  box-shadow:inset 0 10px 20px rgba(0,0,0,.25),inset 0 -10px 20px rgba(0,0,0,.25)}
+.board h2{color:#2c1d0b;font-size:clamp(22px,2.4vw,30px);text-align:center}
+.board .sub{text-align:center;font-family:var(--type);color:#3b2a12;margin-bottom:26px}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.string{position:absolute;left:4%;right:4%;top:6px;height:40px;pointer-events:none}
+.card{position:relative;background:var(--grain),var(--paper);padding:26px 12px 14px;border-radius:2px;text-align:center;box-shadow:0 8px 14px rgba(40,20,0,.3);transform:rotate(var(--r))}
+.card::before{content:'';position:absolute;left:50%;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7f,var(--red) 55%,var(--red-d));box-shadow:0 3px 3px rgba(0,0,0,.35)}
+.card .no{font-family:var(--type);font-size:13px;color:var(--ink2)}
+.card b{display:block;font-size:17px;margin:2px 0}
+.card small{display:block;font-size:13px;color:var(--ink2);line-height:1.3}
+.card .ic{width:26px;height:26px;color:var(--ink);margin:6px auto 2px;display:block}
+.card.now{background:var(--grain),#fff6b8;outline:3px solid var(--marker);outline-offset:3px}
+.card.now .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(-3deg);background:var(--red);color:#fff;font-family:var(--type);font-size:13px;padding:2px 10px;border-radius:3px;white-space:nowrap}
+
+/* ===== the case file pages ===== */
+.case{background:var(--grain),var(--paper2);padding-block:clamp(48px,7vw,96px)}
+.sec{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.sec h2{font-size:clamp(26px,3vw,38px);margin:0}
+.sec .typed{color:var(--red);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:start}
+.doc{position:relative;background:var(--grain),var(--paper);padding:clamp(18px,3vw,30px);border-radius:2px;box-shadow:0 1px 0 var(--line),0 14px 28px rgba(60,40,10,.16)}
+.tape{position:absolute;top:-12px;width:96px;height:26px;background:rgba(255,236,170,.75);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(var(--r,-4deg))}
+.doc .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--type);font-size:14px;color:var(--ink2);border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.doc h3{font-size:clamp(24px,2.8vw,34px);max-width:17ch}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.facts li{position:relative;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);padding:14px 14px 12px;transform:rotate(var(--r));box-shadow:0 6px 12px rgba(60,40,10,.1)}
+.facts .ic{color:var(--c);width:24px;height:24px;margin-bottom:6px}
+.facts b{display:block;font-size:16px;line-height:1.25}
+.facts span{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
+.polaroid{background:#fff;padding:14px 14px 10px;box-shadow:0 16px 30px rgba(60,40,10,.25);transform:rotate(3deg);position:relative}
+.polaroid svg{display:block;width:100%;height:auto;background:#eef1f6}
+.polaroid figcaption{font-family:var(--type);font-size:14px;color:var(--ink2);padding-top:10px}
+.memo{margin-top:clamp(24px,4vw,36px);background:var(--grain),#fffbe0;transform:rotate(-1deg)}
+.memo dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-family:var(--type);font-size:14px;margin:0 0 12px;color:var(--ink2)}
+.memo dt{color:var(--ink)}
+.memo blockquote{margin:0;font-size:clamp(20px,2.2vw,26px);font-weight:800;line-height:1.25}
+.profile{margin-top:clamp(48px,6vw,72px)}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);background:var(--grain),var(--paper)}
+.form div{padding:16px;border-right:1px solid var(--ink)}
+.form div:last-child{border-right:0}
+.form .typed{display:block;font-size:13px;color:var(--ink2);text-transform:uppercase;margin-bottom:6px}
+.form b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.form span{font-size:14px;color:var(--ink2)}
+.tags{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tag3{position:relative;background:var(--grain),var(--kraft);padding:26px 20px 20px 20px;border-radius:4px 22px 22px 4px;clip-path:polygon(0 0,86% 0,100% 18%,100% 82%,86% 100%,0 100%);box-shadow:0 8px 16px rgba(60,40,10,.2)}
+.tag3::after{content:'';position:absolute;right:7%;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 2px 2px rgba(0,0,0,.25)}
+.tag3 .typed{font-size:14px;color:#3b2a12}
+.tag3 .ic{width:30px;height:30px;margin:8px 0 6px;color:var(--ink)}
+.tag3 b{display:block;font-size:20px}
+.tag3 span{display:block;font-size:15px;color:#3b2a12;max-width:24ch;line-height:1.4}
+.rule{margin:clamp(28px,4vw,40px) auto 0;display:table;transform:rotate(-1.5deg);text-align:center}
+.rule .stamp{font-size:clamp(16px,2vw,22px);letter-spacing:.06em;padding:10px 20px;line-height:1.35}
+.id{margin:clamp(48px,6vw,72px) auto 0;max-width:780px;display:grid;grid-template-columns:auto 1fr;gap:20px 26px;align-items:center;
+  background:var(--grain),#fff;border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:8px 8px 0 var(--ink);position:relative}
+.id::before{content:'';position:absolute;left:50%;top:-34px;width:80px;height:46px;margin-left:-40px;border:6px solid var(--red);border-bottom:0;border-radius:40px 40px 0 0}
+.id .photo{width:110px;height:130px;border:2px dashed var(--ink2);border-radius:8px;display:grid;place-items:center;background:var(--paper)}
+.id .k{font-family:var(--type);font-size:14px;color:var(--red)}
+.id h2{font-size:clamp(24px,2.8vw,32px)}
+.id form{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.id label{display:grid;gap:4px;font-family:var(--type);font-size:14px}
+.id input{min-height:52px;border:2px solid var(--ink);border-radius:6px;padding:10px 12px;font:600 16px Figtree,sans-serif;background:var(--paper);width:min(220px,100%)}
+.id small{grid-column:1/-1;color:var(--ink2);font-size:14px}
+footer{background:var(--desk);color:#b9b0a0;font-size:14px;padding:20px 0}
+
+/* entrances */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes thunk{0%{opacity:0;transform:scale(1.8) rotate(calc(var(--r,0deg) - 10deg))}60%{opacity:1;transform:scale(.94) rotate(var(--r,0deg))}100%{opacity:1;transform:rotate(var(--r,0deg))}}
+.in{animation:rise .5s cubic-bezier(.22,1,.36,1) var(--d,0ms) both}
+.cover-stamp{--r:9deg;animation:thunk .34s ease-out .7s both}
+@media(prefers-reduced-motion:reduce){
+  .in,.cover-stamp{animation:none}
+  .opening{height:auto}.pin{position:relative;top:0;height:auto;min-height:calc(100dvh - 64px)}
+  .btn{transition:none}
+}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .polaroid{max-width:380px;justify-self:center}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.string{display:none}
+  .form{grid-template-columns:repeat(2,minmax(0,1fr))}.form div:nth-child(2){border-right:0}.form div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .tags{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .folder{aspect-ratio:.82;--shift:0%}
+  .dateline span:last-child{display:none}
+  .f-back::before,.f-front::before{width:52%}.f-tab{font-size:13px}
+  .sheet .rows{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .id{grid-template-columns:1fr}.id .photo{display:none}
+  .acts .btn{width:100%}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Preview of direction A, "Case file". The game itself is unchanged: <a href="index.html">open the real game</a>.</div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" id="top-link">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 21.5 29 29" stroke="#c8312b" stroke-width="4.2" stroke-linecap="round"/><circle cx="13" cy="13" r="11" fill="#fbf6ea" stroke="#fbf6ea" stroke-width="3"/><circle cx="13" cy="13" r="7.2" fill="#ffc83d" stroke="#c98f00" stroke-width="1.4"/><rect x="9.2" y="11.9" width="7.6" height="2.2" rx="1.1" fill="#1f2a44"/></svg>
+    KumbaraPay assessor <small>case file 3.2</small>
+  </a>
+  <a class="btn ghost" href="index.html" style="min-height:42px;padding:8px 14px;font-size:15px">How to play</a>
+</div></header>
+
+<main id="top">
+  <!-- 1 · opening: the folder opens as you scroll -->
+  <section class="opening" id="opening" aria-label="Case file">
+    <div class="pin">
+      <div class="dateline in"><span id="i-loc"></span><span>Release 3.3 audit</span><span>Assessor: you</span></div>
+      <div class="stage">
+        <div class="folder" id="folder">
+          <div class="f-back">
+            <span class="f-tab">KUMBARA TEKNOLOJİ</span>
+            <div class="sheet" aria-hidden="true">
+              <div class="hd"><span>INCIDENT REPORT · REL 3.2 / SPRINT 17</span><span>14:02:19</span></div>
+              <h2><span class="hl" id="hl">2,340 customers</span> paid the same bill twice.</h2>
+              <div class="rows">
+                <div><b>CAUSE</b>Bank API answered after 8 s, the app retried</div>
+                <div><b>SAFEGUARD</b>No idempotency key</div>
+                <div><b>COST</b>₺1.9 million refunded in four days</div>
+                <div><b>REQUEST</b>The bank wants proof of a managed test process</div>
+              </div>
+              <span class="stamp sev">CRITICAL</span>
+            </div>
+          </div>
+          <div class="f-cover">
+            <div class="f-inside" aria-hidden="true"><span class="typed">PROPERTY OF<br>KUMBARA TEKNOLOJİ<br>QA OFFICE</span></div>
+            <div class="f-front">
+            <span class="f-tab">CASE FILE 3.2</span>
+            <svg class="clip" viewBox="0 0 30 84" aria-hidden="true"><path d="M10 80V16a7 7 0 0 1 14 0v52a11 11 0 0 1-22 0V22" fill="none" stroke="#8c96a8" stroke-width="3.4" stroke-linecap="round"/></svg>
+            <div class="label in" style="--d:150ms">
+              <div class="k typed"><span>SUBJECT</span><span>CONFIDENTIAL</span></div>
+              <h1><span>KumbaraPay</span>Assessor</h1>
+              <p>Is Kumbara's testing managed, or just busy?</p>
+            </div>
+            <span class="stamp cover-stamp">CONFIDENTIAL</span>
+            <span class="cover-mark"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M21.5 21.5 29 29" stroke="#c8312b" stroke-width="4.2" stroke-linecap="round"/><circle cx="13" cy="13" r="11" fill="#fbf6ea" stroke="#1f2a44" stroke-width="3"/><circle cx="13" cy="13" r="7.2" fill="#ffc83d" stroke="#c98f00" stroke-width="1.4"/><rect x="9.2" y="11.9" width="7.6" height="2.2" rx="1.1" fill="#1f2a44"/></svg>TMMi Level 2 · informal assessment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="under in" style="--d:300ms">
+        <p>Read twelve documents, stamp a rating on every goal, and decide if the bank's worry is fair.</p>
+        <div class="acts">
+          <button class="btn red" type="button" id="open-file"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l1.45-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.55 6a2 2 0 0 1-1.94 1.5H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 0 1 1.66.9l.82 1.2a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v2"/></svg>Open the file</button>
+          <a class="btn ghost" href="index.html">Watch the intro</a>
+        </div>
+        <span class="hint">scroll to open the folder ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · evidence board: the route -->
+  <section class="board">
+    <div class="wrap">
+      <h2>The investigation board</h2>
+      <p class="sub">Six stops, about 35–45 minutes. Progress stays in this browser.</p>
+      <ol class="cards" id="cards">
+        <svg class="string" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q 83 34 167 12 T 333 12 T 500 12 T 667 12 T 833 12 T 1000 12" fill="none" stroke="#c8312b" stroke-width="2.4"/></svg>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3 · the case file pages -->
+  <section class="case" id="case">
+    <div class="wrap">
+      <div class="sec"><h2>Exhibit A: the incident</h2><span class="typed">FILED AFTER RELEASE 3.2 · PRIORITY HIGH</span></div>
+      <div class="grid">
+        <div>
+          <article class="doc">
+            <span class="tape" style="left:24px;--r:-5deg"></span><span class="tape" style="right:24px;--r:4deg"></span>
+            <div class="hd"><span>INCIDENT REPORT</span><span>REL 3.2 · SPRINT 17</span></div>
+            <h3>The bank was slow. The app paid <span class="hl">twice</span>.</h3>
+            <ul class="facts">
+              <li style="--c:#b47f00;--r:-.6deg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>Over 8 seconds</b><span>The partner bank's API was slow to answer.</span></li>
+              <li style="--c:var(--red);--r:.5deg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><b>Retried, unprotected</b><span>No idempotency key, so the retry charged again.</span></li>
+              <li style="--c:var(--F);--r:.4deg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><b>₺1.9 million refunded</b><span>By hand, over four days.</span></li>
+              <li style="--c:var(--ink);--r:-.5deg"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg><b>The bank wants proof</b><span>Evidence of a managed test process.</span></li>
+            </ul>
+          </article>
+          <article class="doc memo">
+            <span class="tape" style="left:44%;--r:2deg"></span>
+            <div class="hd"><span>MEMO</span><span>INTERNAL</span></div>
+            <dl><dt>From</dt><dd style="margin:0">Aylin Koç, CEO</dd><dt>To</dt><dd style="margin:0">External assessor</dd><dt>Re</dt><dd style="margin:0">Informal Level 2 assessment, release 3.3</dd></dl>
+            <blockquote>“TMMi Level 2 in nine months, before the bank's audit.”</blockquote>
+          </article>
+        </div>
+        <figure class="polaroid" style="margin:0">
+          <span class="tape" style="left:50%;margin-left:-48px;--r:-3deg"></span>
+          <div id="phone"></div>
+          <figcaption>Exhibit A1 · customer screenshot, Electricity, March</figcaption>
+        </figure>
+      </div>
+
+      <div class="profile">
+        <div class="sec"><h2>Company profile</h2><span class="typed">FORM KT-01</span></div>
+        <div class="form" id="profile"></div>
+      </div>
+
+      <div class="profile">
+        <div class="sec"><h2>Your procedure, for every goal</h2><span class="typed">3 STEPS · 10 GOALS</span></div>
+        <ol class="tags">
+          <li class="tag3"><span class="typed">STEP 1</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.5-1.5"/></svg><b>Cite the evidence</b><span>Pick the documents that prove the goal is met.</span></li>
+          <li class="tag3"><span class="typed">STEP 2</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/></svg><b>Stamp a rating</b><span>N, P, L or F: how much is really done.</span></li>
+          <li class="tag3"><span class="typed">STEP 3</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg><b>Justify it</b><span>Choose the reason that holds. Two of three are traps.</span></li>
+        </ol>
+        <p class="rule"><span class="stamp">RATE WHAT IS DONE,<br>NOT WHAT IS WRITTEN OR SAID</span></p>
+      </div>
+
+      <div class="id">
+        <div class="photo" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 32 32"><path d="M21.5 21.5 29 29" stroke="#c8312b" stroke-width="4.2" stroke-linecap="round"/><circle cx="13" cy="13" r="11" fill="#fbf6ea" stroke="#1f2a44" stroke-width="3"/><circle cx="13" cy="13" r="7.2" fill="#ffc83d" stroke="#c98f00" stroke-width="1.4"/><rect x="9.2" y="11.9" width="7.6" height="2.2" rx="1.1" fill="#1f2a44"/></svg></div>
+        <div>
+          <span class="k">ASSESSOR ID · TEMPORARY PASS</span>
+          <h2>Sign in to open the binder</h2>
+          <form onsubmit="event.preventDefault();location.href='index.html'">
+            <label for="code">Learner code<input id="code" placeholder="for example P3" maxlength="20" autocomplete="off"></label>
+            <button class="btn red" type="submit">Start with the pre-test</button>
+          </form>
+        </div>
+        <small>No real names. In this preview the button opens the real game.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Kumbara Teknoloji, KumbaraPay and everyone in this case are fictional. SENG 440 TMMi learning material.</div></footer>
+
+<script src="content.js"></script>
+<script>
+{
+const C = window.CONTENT;
+const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+document.getElementById('i-loc').textContent = 'Istanbul · ' + new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+
+/* route cards */
+const route = [
+  ['<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>','Pre-test','10 questions'],
+  ['<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>','Briefing','TMMi in 3 min'],
+  ['<path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.5-1.5"/>','10 goals','cite · stamp · justify'],
+  ['<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>','Roll-up','areas and level'],
+  ['<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>','Report','score and traps'],
+  ['<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>','Post-test','what you learned']
+];
+const rot = [-2.5,1.8,-1.2,2.2,-1.8,1.4];
+document.getElementById('cards').insertAdjacentHTML('beforeend', route.map(([d,b,s],i)=>
+  `<li class="card ${i===0?'now':''}" style="--r:${rot[i]}deg"><span class="no">No. ${i+1}</span>${ic(d)}<b>${b}</b><small>${s}</small>${i===0?'<span class="tag">START HERE</span>':''}</li>`).join(''));
+
+/* company profile form */
+const labels = ['Staff','App users','Squads','Test team'];
+document.getElementById('profile').innerHTML = C.case.facts.map((f,i)=>`<div><span class="typed">${labels[i]||''}</span><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+/* exhibit phone (same illustration as the game) */
+document.getElementById('phone').innerHTML = `<svg viewBox="70 0 300 390" role="img" aria-label="A phone showing the same electricity bill paid twice">
+  <rect x="110" y="20" width="200" height="350" rx="30" fill="#1f2a44"/><rect x="118" y="28" width="184" height="334" rx="24" fill="#fff"/>
+  <rect x="118" y="28" width="184" height="70" rx="24" fill="#efe4cc"/><rect x="118" y="70" width="184" height="28" fill="#efe4cc"/>
+  <g transform="translate(140 52) scale(1.15)"><path d="M21.5 21.5 29 29" stroke="#c8312b" stroke-width="4.2" stroke-linecap="round"/><circle cx="13" cy="13" r="11" fill="#fff" stroke="#1f2a44" stroke-width="3"/><circle cx="13" cy="13" r="7.2" fill="#ffc83d" stroke="#c98f00" stroke-width="1.4"/><rect x="9.2" y="11.9" width="7.6" height="2.2" rx="1.1" fill="#1f2a44"/></g>
+  <text x="186" y="66" font-family="Figtree,sans-serif" font-weight="800" font-size="15" fill="#1f2a44">KumbaraPay</text><text x="186" y="84" font-family="Figtree,sans-serif" font-size="11" fill="#46506a">Bill payments</text>
+  <text x="134" y="124" font-family="Figtree,sans-serif" font-size="12" fill="#46506a">Electricity · March</text><text x="134" y="150" font-family="Figtree,sans-serif" font-weight="800" font-size="24" fill="#1f2a44">₺842.50</text>
+  <g font-family="Figtree,sans-serif" font-size="12"><rect x="132" y="170" width="156" height="50" rx="10" fill="#f4f1ea"/><text x="144" y="191" fill="#1f2a44" font-weight="600">Paid</text><text x="144" y="208" fill="#46506a">14:02:11</text><text x="276" y="200" text-anchor="end" fill="#1f2a44" font-weight="600">−₺842.50</text>
+  <rect x="132" y="228" width="156" height="50" rx="10" fill="#fbe3e1"/><text x="144" y="249" fill="#c8312b" font-weight="600">Paid again</text><text x="144" y="266" fill="#46506a">14:02:19 · retry</text><text x="276" y="258" text-anchor="end" fill="#c8312b" font-weight="600">−₺842.50</text></g>
+  <ellipse cx="210" cy="253" rx="92" ry="34" fill="none" stroke="#c8312b" stroke-width="3" transform="rotate(-4 210 253)"/>
+  <rect x="132" y="296" width="156" height="40" rx="12" fill="#1f2a44"/><text x="210" y="321" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="600" font-size="13" fill="#fff">Done</text></svg>`;
+
+/* the folder opens with the scroll (native scroll, transform only) */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const opening = document.getElementById('opening'), folder = document.getElementById('folder'), hl = document.getElementById('hl');
+const ease = t => 1 - Math.pow(1 - t, 3);
+let ticking = false;
+function update(){
+  ticking = false;
+  const total = opening.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -opening.getBoundingClientRect().top / (total * .75)));
+  folder.style.setProperty('--open', ease(Math.min(1, p / .8)).toFixed(3));
+  hl.style.setProperty('--hl', Math.min(1, Math.max(0, (p - .8) / .2)).toFixed(3));
+}
+if(!still){ hl.style.setProperty('--hl', 0); addEventListener('scroll', ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true}); addEventListener('resize', update); update(); }
+document.getElementById('open-file').addEventListener('click', ()=>{
+  if(still){ document.getElementById('case').scrollIntoView(); return; }
+  const target = opening.offsetTop + (opening.offsetHeight - innerHeight) * .8;
+  scrollTo({top: target, behavior: 'smooth'});
+});
+}
+</script>
+</body>
+</html>
