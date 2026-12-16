@@ -18,7 +18,7 @@ import { PRIMARY, SOLID_INK, TILE, TILE_BAD, TILE_IDLE, TILE_OK, TILE_ON } from 
 type Answer = (a: StepAnswer) => string | undefined;
 
 function speakerInfo(s: Speaker, player: string | null) {
-  if (s === "alex") return { name: `${player ?? "Alex"} (you)`, role: "playing as Alex · Process Improvement Manager", color: ALEX.color };
+  if (s === "alex") return { name: `${player ?? "You"} (you)`, role: "Process Improvement Manager", color: ALEX.color };
   if (s === "narrator") return { name: "", role: "", color: "#14213D" };
   return { name: CHARACTERS[s].name, role: CHARACTERS[s].role, color: CHARACTERS[s].color };
 }

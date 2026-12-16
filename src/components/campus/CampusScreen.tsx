@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BarChart3, CheckCircle2, Map as MapIcon, ScrollText, Settings, Sparkles, Users } from "lucide-react";
+import { ArrowRight, BarChart3, CheckCircle2, Map as MapIcon, House, ScrollText, Settings, Sparkles, Users } from "lucide-react";
 import type { BuildingId, CompanyStats } from "@/types/game";
 import { useGame } from "@/components/game/GameProvider";
 import { Campus3D, STATUS_ICON, STATUS_LABEL, type Campus3DBuilding, type CampusStatus } from "@/components/city/Campus3D";
@@ -148,7 +148,10 @@ function CampusLive() {
             </span>
             <span className="hud-stat__unit" aria-hidden>chapters</span>
           </p>
-          <Link href="/settings/" className="hud-icon-btn" aria-label="Settings and help">
+          <Link href="/" className="hud-icon-btn" aria-label="Home (start screen)" title="Home">
+            <House size={20} strokeWidth={1.75} aria-hidden />
+          </Link>
+          <Link href="/settings/" className="hud-icon-btn" aria-label="Settings and help" title="Settings">
             <Settings size={22} strokeWidth={1.75} aria-hidden />
           </Link>
         </div>

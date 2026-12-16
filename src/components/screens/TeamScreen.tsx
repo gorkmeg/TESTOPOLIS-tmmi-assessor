@@ -74,6 +74,7 @@ export function TeamScreen() {
 }
 
 function Hero() {
+  const { state } = useGame();
   return (
     <div className="relative">
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 pt-10 sm:px-6 sm:pt-16">
@@ -81,12 +82,12 @@ function Hero() {
         <h1 className="mt-2 font-display text-[clamp(4.5rem,15vw,12.5rem)] leading-[0.82] font-extrabold tracking-[-0.055em] text-navy">The cast.</h1>
         <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-xl text-[1.125rem] leading-relaxed text-[#26365c]">
-            <strong className="font-bold text-navy">You play as Alex</strong>, NOVA&apos;s new Process Improvement Manager. Everyone else here is a
+            <strong className="font-bold text-navy">You are</strong> NOVA&apos;s new Process Improvement Manager. Everyone else here is a
             fictional colleague at NOVA. Their situation follows from your decisions. Their job titles are NOVA&apos;s, not TMMi roles.
           </p>
           <nav aria-label="Jump to a character" className="flex flex-wrap gap-2 sm:gap-3">
             {(["alex", ...IDS] as const).map((id) => {
-              const name = id === "alex" ? "Alex (you)" : CHARACTERS[id].name;
+              const name = id === "alex" ? `${state.learnerCode ?? "You"} (you)` : CHARACTERS[id].name;
               const color = id === "alex" ? ALEX.color : CHARACTERS[id].color;
               return (
                 <a
@@ -129,8 +130,8 @@ function PlayerCard() {
             P1
           </span>
           <div className="relative rounded-full bg-[#fbe3a8] p-3">
-            <Portrait id="alex" size={190} className="sm:hidden" title="Alex, your character" />
-            <Portrait id="alex" size={230} className="hidden sm:block" title="Alex, your character" />
+            <Portrait id="alex" size={190} className="sm:hidden" title="Your character" />
+            <Portrait id="alex" size={230} className="hidden sm:block" title="Your character" />
           </div>
         </div>
 
@@ -138,10 +139,10 @@ function PlayerCard() {
           <div>
             <span className={`${KICKER} text-sun print:text-sun-ink`}>Player one</span>
             <h2 id="alex-name" className="mt-1 font-display text-[clamp(3.25rem,10vw,8rem)] leading-[0.82] font-extrabold tracking-[-0.05em] break-words">
-              {state.learnerCode ?? "Alex"}
+              {state.learnerCode ?? "You"}
             </h2>
             <p className="mt-3 text-[1.125rem]">
-              playing as <strong>Alex</strong> · {ALEX.role.replace(" (you)", "")}
+              {ALEX.role.replace(" (you)", "")}
             </p>
             <p className="mt-4 inline-flex items-stretch overflow-hidden rounded-[10px] border border-sun text-[1rem] print:border-navy/40">
               <span className="flex items-center gap-1.5 bg-sun px-3 py-1.5 font-bold text-navy [print-color-adjust:exact]">

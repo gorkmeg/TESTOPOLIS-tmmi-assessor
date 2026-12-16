@@ -21,7 +21,7 @@ export const m5: Mission = {
       title: "Quality Day",
       lines: [
         { speaker: "narrator", text: "The Assessment Center. A long table, the board, and a screen that says: “Quality Day — what changed?”" },
-        { speaker: "sophia", text: "Alex, they want to see evidence, not slides. Walk them through it." },
+        { speaker: "sophia", text: "They want to see evidence, not slides. Walk them through it." },
         {
           speaker: "narrator",
           text: "Note for the learner: this board meeting is a story device. It is not a TMMi assessment, and nothing in this game is a maturity rating.",

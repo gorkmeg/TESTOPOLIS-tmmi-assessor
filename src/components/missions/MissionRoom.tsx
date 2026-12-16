@@ -29,7 +29,9 @@ const ROOM: Record<MissionLayout, { label: string; accent: string }> = {
 export function MissionRoom({ missionId }: { missionId: MissionId }) {
   return (
     <ScreenFrame title={MISSIONS[missionId].title}>
-      <Room missionId={missionId} />
+      <div style={{ zoom: 0.85 }}>
+        <Room missionId={missionId} />
+      </div>
     </ScreenFrame>
   );
 }

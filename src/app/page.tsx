@@ -1,29 +1,21 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowRight, Clock, Map as MapIcon, Play, Settings, Target } from "lucide-react";
-import type { BuildingId } from "@/types/game";
+import { ArrowRight, Clock, Play, RotateCcw, Settings, Target } from "lucide-react";
 import { useGame } from "@/components/game/GameProvider";
 import { IntroScene3D } from "@/components/city/IntroScene3D";
-import { CampusOverviewMap } from "@/components/city/CampusOverviewMap";
-import type { Campus3DBuilding } from "@/components/city/Campus3D";
-import { requestFocus } from "@/components/campus/seen";
 import { nextObjective } from "@/game/progression";
-import { BUILDINGS, BUILDING_ORDER, COMPANY } from "@/data/world";
-import { MISSIONS } from "@/data/missions";
+import { COMPANY } from "@/data/world";
 import "@/styles/campus.css";
-
-const ACCENTS = Object.fromEntries(BUILDING_ORDER.map((id) => [id, BUILDINGS[id].accent])) as Record<BuildingId, string>;
 
 export default function MainMenu() {
   const { state, ready, dispatch, reduceMotion } = useGame();
   const router = useRouter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string>();
-  const [mapOpen, setMapOpen] = useState(false);
   const started = ready && !!state.learnerCode;
 
   const start = (e: React.FormEvent) => {
@@ -33,19 +25,12 @@ export default function MainMenu() {
     else router.push("/check/pre/");
   };
 
-  const views: Campus3DBuilding[] = BUILDING_ORDER.map((id) => {
-    const mission = MISSIONS[BUILDINGS[id].missionId];
-    return { id, name: BUILDINGS[id].name, chapter: mission.chapter, missionTitle: mission.title, status: state.missions[mission.id].status };
-  });
-  const pick = useCallback(
-    (id: BuildingId) => {
-      requestFocus(id);
-      setMapOpen(false);
-      router.push("/campus/");
-    },
-    [router],
-  );
-  const closeMap = useCallback(() => setMapOpen(false), []);
+  const restart = () => {
+    if (!window.confirm("Restart from the beginning? Your current progress will be erased.")) return;
+    dispatch({ type: "RESET" });
+    setCode("");
+    setError(undefined);
+  };
 
   return (
     <main className="intro">
@@ -69,7 +54,7 @@ export default function MainMenu() {
 
       <div className="intro-bottom">
         <motion.section
-          className="hud-panel intro-card intro-bar"
+          className={`hud-panel intro-card intro-bar${started ? " intro-bar--started" : ""}`}
           aria-label="Start"
           initial={reduceMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -77,8 +62,9 @@ export default function MainMenu() {
         >
           <div className="intro-bar__story">
             <p className="intro-card__lead">
-              You are <strong>Alex</strong>, the new Process Improvement Manager. CareLink 2.8 just failed 3,000 patients. Five buildings,
-              five chapters — rebuild how NOVA tests, one decision at a time.
+              You are the new Process Improvement Manager.
+              <br />
+              CareLink 2.8 just failed 3,000 patients. Five buildings, five chapters — rebuild how NOVA tests, one decision at a time.
             </p>
             <ul className="intro-card__meta">
               <li>
@@ -93,25 +79,17 @@ export default function MainMenu() {
           {!ready ? (
             <p className="intro-card__muted intro-bar__status">Loading…</p>
           ) : started ? (
-            <>
-              <div className="intro-bar__status">
-                <p className="intro-card__muted">
-                  Welcome back, <span className="intro-code">{state.learnerCode}</span>
-                </p>
-                <p className="intro-card__next">Next: {nextObjective(state).label}</p>
-              </div>
-              <div className="intro-card__actions">
-                <Link href={nextObjective(state).href} className="hud-btn hud-btn--primary">
-                  <Play size={18} strokeWidth={1.75} aria-hidden /> Continue
-                </Link>
-                <button type="button" className="hud-btn" aria-haspopup="dialog" onClick={() => setMapOpen(true)}>
-                  <MapIcon size={18} strokeWidth={1.75} aria-hidden /> Open the map
-                </button>
-                <Link href="/campus/" className="hud-btn">
-                  Enter campus <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
-                </Link>
-              </div>
-            </>
+            <div className="intro-card__actions intro-card__actions--center">
+              <Link href={nextObjective(state).href} className="hud-btn hud-btn--primary">
+                <Play size={18} strokeWidth={1.75} aria-hidden /> Continue
+              </Link>
+              <span className="intro-or" aria-hidden>
+                or
+              </span>
+              <button type="button" className="hud-btn" onClick={restart}>
+                <RotateCcw size={18} strokeWidth={1.75} aria-hidden /> Restart
+              </button>
+            </div>
           ) : (
             <form onSubmit={start} className="intro-form">
               <div className="intro-bar__status">
@@ -134,7 +112,7 @@ export default function MainMenu() {
                   placeholder="CO3-P07"
                 />
                 <button type="submit" className="hud-btn hud-btn--primary">
-                  Start first day <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
+                  Start <ArrowRight size={18} strokeWidth={1.75} aria-hidden />
                 </button>
                 {error && (
                   <p role="alert" className="intro-error">
@@ -151,9 +129,6 @@ export default function MainMenu() {
         </p>
       </div>
 
-      {started && (
-        <CampusOverviewMap open={mapOpen} onClose={closeMap} onPick={pick} buildings={views} accents={ACCENTS} reducedMotion={reduceMotion} />
-      )}
     </main>
   );
 }
