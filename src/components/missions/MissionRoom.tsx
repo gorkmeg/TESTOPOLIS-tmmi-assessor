@@ -11,24 +11,26 @@ import { MISSIONS, isInteractive } from "@/data/missions";
 import { BUILDINGS } from "@/data/world";
 import { lockReason } from "@/game/progression";
 import { useGame } from "../game/GameProvider";
-import { Shell, WhenReady } from "../game/Shell";
+import { ScreenFrame } from "../screens/ScreenFrame";
+import { FOCUS, KICKER, MUTED, PANEL, BTN_HAIR_INK } from "../screens/ui";
+import { CARD, PRIMARY } from "./skin";
 import { BuildingIcon } from "../city/BuildingIcon";
 import { BriefingView, DecisionView, DialogueView, EvidenceView, SortView } from "./StepViews";
 
-/** Each mission type gets its own room: different ground, label and accent. */
-const ROOM: Record<MissionLayout, { label: string; ground: string; accent: string }> = {
-  "document-desk": { label: "Document desk", ground: "bg-[#eef4fb]", accent: "var(--sky)" },
-  "planning-wall": { label: "Planning wall", ground: "bg-[#f1ecfb]", accent: "#d9cff5" },
-  "team-floor": { label: "Team floor", ground: "bg-[#fdeee9]", accent: "#f7c9bd" },
-  "lab-console": { label: "Lab console", ground: "bg-[#e7f5f2]", accent: "#bfe5de" },
-  "board-room": { label: "Board room", ground: "bg-[#fdf5e1]", accent: "#f8e2a6" },
+/** Each mission type gets its own room: different ground, label and accent stripe. */
+const ROOM: Record<MissionLayout, { label: string; accent: string }> = {
+  "document-desk": { label: "Document desk", accent: "#b9d4ea" },
+  "planning-wall": { label: "Planning wall", accent: "#d9cff5" },
+  "team-floor": { label: "Team floor", accent: "#f7c9bd" },
+  "lab-console": { label: "Lab console", accent: "#bfe5de" },
+  "board-room": { label: "Board room", accent: "#f8e2a6" },
 };
 
 export function MissionRoom({ missionId }: { missionId: MissionId }) {
   return (
-    <WhenReady>
+    <ScreenFrame title={MISSIONS[missionId].title}>
       <Room missionId={missionId} />
-    </WhenReady>
+    </ScreenFrame>
   );
 }
 
@@ -50,34 +52,40 @@ function Room({ missionId }: { missionId: MissionId }) {
 
   if (progress.status === "locked") {
     return (
-      <Shell title={mission.title}>
-        <div className="mx-auto mt-10 max-w-lg border-2 border-navy bg-paper-2 p-6 text-center">
-          <Lock className="mx-auto" aria-hidden />
-          <h1 className="mt-2 text-2xl font-bold">{BUILDINGS[mission.building].name} is still under construction</h1>
-          <p className="mt-2">{lockReason(state, mission)}</p>
-          <Link href="/campus/" className="btn-ink mt-4 bg-sky">
+      <div className="mx-auto max-w-lg px-4 pt-14">
+        <div className={`${PANEL} p-8 text-center`}>
+          <Lock className="mx-auto text-sun" size={32} strokeWidth={1.75} aria-hidden />
+          <h1 className="mt-3 font-display text-[1.75rem] leading-tight font-extrabold tracking-[-0.02em]">
+            {BUILDINGS[mission.building].name} is still under construction
+          </h1>
+          <p className={`mt-2 ${MUTED}`}>{lockReason(state, mission)}</p>
+          <Link href="/campus/" className={`${PRIMARY} mt-6`}>
             <ArrowLeft size={18} aria-hidden /> Back to campus
           </Link>
         </div>
-      </Shell>
+      </div>
     );
   }
 
   if (progress.status === "completed") {
     return (
-      <Shell title={mission.title}>
-        <div className="mx-auto mt-10 max-w-lg border-2 border-navy bg-paper-2 p-6 text-center">
-          <h1 className="text-2xl font-bold">Chapter {mission.chapter} is complete</h1>
-          <div className="mt-4 flex justify-center gap-3">
-            <Link href={`/missions/${missionId}/results/`} className="btn-ink bg-sun">
+      <div className="mx-auto max-w-lg px-4 pt-14">
+        <div className={`${PANEL} p-8 text-center`}>
+          <span className={`${KICKER} text-sun`}>{mission.chapterTitle}</span>
+          <h1 className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold tracking-[-0.02em]">Chapter {mission.chapter} is complete</h1>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link href={`/missions/${missionId}/results/`} className={PRIMARY}>
               See results
             </Link>
-            <Link href="/campus/" className="btn-ink bg-sky">
+            <Link
+              href="/campus/"
+              className={`inline-flex min-h-11 items-center justify-center rounded-[10px] border border-white/70 px-4 py-2 font-bold transition-colors duration-300 hover:bg-white hover:text-navy ${FOCUS}`}
+            >
               Campus
             </Link>
           </div>
         </div>
-      </Shell>
+      </div>
     );
   }
 
@@ -96,28 +104,33 @@ function Room({ missionId }: { missionId: MissionId }) {
   };
 
   return (
-    <Shell title={mission.title}>
-      <div className={`-mx-4 -mt-4 border-b-2 border-navy px-4 py-4 ${room.ground}`}>
-        <div className="flex flex-wrap items-center gap-3">
-          <BuildingIcon id={mission.building} size={48} />
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wide text-muted">
-              Chapter {mission.chapter} · {mission.chapterTitle} · {BUILDINGS[mission.building].name} · {room.label}
+    <div className="mx-auto max-w-[1200px] px-4 pt-6 sm:px-6 sm:pt-10">
+      <div className={`${PANEL} p-4 sm:p-6`}>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="grid size-16 shrink-0 place-items-center rounded-[12px] bg-white/95">
+            <BuildingIcon id={mission.building} size={52} />
+          </span>
+          <div className="min-w-0">
+            <span className={`${KICKER} text-sun`}>
+              Chapter {mission.chapter} · {mission.chapterTitle}
+            </span>
+            <p className="mt-1 font-display text-[clamp(1.5rem,3.2vw,2.25rem)] leading-[1] font-extrabold tracking-[-0.025em]">{mission.title}</p>
+            <p className={`mt-1 text-[0.9375rem] ${MUTED}`}>
+              {BUILDINGS[mission.building].name} · {room.label}
             </p>
-            <p className="font-display text-xl font-extrabold">{mission.title}</p>
           </div>
-          <p className="ml-auto flex items-center gap-1 text-sm text-muted">
-            <Clock size={14} aria-hidden /> ~{mission.minutes} min · {mission.units.join(" + ")}
+          <p className={`ml-auto flex items-center gap-1.5 text-[0.9375rem] font-bold ${MUTED}`}>
+            <Clock size={16} strokeWidth={1.75} aria-hidden /> ~{mission.minutes} min · {mission.units.join(" + ")}
           </p>
         </div>
-        <ol className="mt-3 flex gap-1" aria-label="Mission steps">
+        <ol className="mt-5 flex gap-1.5" aria-label="Mission steps">
           {mission.steps.map((s, i) => (
             <li
               key={s.id}
               title={s.title}
               aria-current={i === progress.stepIndex ? "step" : undefined}
-              className="h-2.5 flex-1 border border-navy"
-              style={{ background: i < progress.stepIndex ? "var(--navy)" : i === progress.stepIndex ? room.accent : "var(--paper-2)" }}
+              className={`h-2.5 flex-1 rounded-full ${i < progress.stepIndex ? "bg-sun" : i === progress.stepIndex ? "" : "bg-white/15"}`}
+              style={i === progress.stepIndex ? { background: room.accent } : undefined}
             >
               <span className="sr-only">
                 Step {i + 1}: {s.title}
@@ -128,36 +141,42 @@ function Room({ missionId }: { missionId: MissionId }) {
         </ol>
       </div>
 
-        <motion.section
-          key={step.id}
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22 }}
-          className="pt-5"
+      <motion.section
+        key={step.id}
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.165, 0.84, 0.44, 1] }}
+        className="pt-8"
+      >
+        <span className={`${KICKER} text-[#33415f]`}>
+          Step {progress.stepIndex + 1} of {mission.steps.length}
+          {isInteractive(step) ? " · task" : ""}
+        </span>
+        <h1
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-1 mb-6 font-display text-[clamp(2rem,4.6vw,3.25rem)] leading-[0.98] font-extrabold tracking-[-0.03em] text-navy outline-none"
         >
-          <p className="font-mono text-xs text-muted">
-            Step {progress.stepIndex + 1} of {mission.steps.length}
-            {isInteractive(step) ? " · task" : ""}
-          </p>
-          <h1 ref={headingRef} tabIndex={-1} className="mb-4 text-2xl font-extrabold outline-none sm:text-3xl">
-            {step.title}
-          </h1>
+          {step.title}
+        </h1>
 
+        <div className={`${CARD} p-4 sm:p-6`}>
           {step.kind === "dialogue" && <DialogueView step={step} flags={state.flags} />}
           {step.kind === "briefing" && <BriefingView step={step} />}
           {step.kind === "evidence" && <EvidenceView step={step} result={result} onAnswer={answer} />}
           {step.kind === "sort" && <SortView step={step} result={result} onAnswer={answer} />}
           {step.kind === "decision" && <DecisionView step={step} result={result} onAnswer={answer} />}
+        </div>
 
-          <div className="mt-6 flex items-center justify-between border-t-2 border-dashed border-navy/30 pt-4">
-            <Link href="/campus/" className="flex items-center gap-1 text-sm underline">
-              <ArrowLeft size={16} aria-hidden /> Campus (progress is saved)
-            </Link>
-            <button className="btn-ink bg-sun" disabled={!canContinue} onClick={advance}>
-              {isLast ? "Finish chapter" : "Continue"} <ArrowRight size={18} aria-hidden />
-            </button>
-          </div>
-        </motion.section>
-    </Shell>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <Link href="/campus/" className={`${BTN_HAIR_INK} text-[0.9375rem]`}>
+            <ArrowLeft size={18} aria-hidden /> Campus <span className="font-normal">(progress is saved)</span>
+          </Link>
+          <button className={PRIMARY} disabled={!canContinue} onClick={advance}>
+            {isLast ? "Finish chapter" : "Continue"} <ArrowRight size={18} aria-hidden />
+          </button>
+        </div>
+      </motion.section>
+    </div>
   );
 }

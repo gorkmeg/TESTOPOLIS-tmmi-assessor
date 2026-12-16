@@ -11,15 +11,15 @@ type Mode =
 /** A NOVA document printed on paper. Fragments can be flagged as evidence or reviewed with expert notes. */
 export function DocViewer({ doc, mode }: { doc: EvidenceDoc; mode: Mode }) {
   return (
-    <article className="relative border-2 border-navy bg-paper-2 p-5 shadow-[4px_4px_0_0_var(--navy)]" aria-labelledby={`doc-${doc.id}`}>
-      <header className="mb-3 border-b border-dashed border-navy/40 pb-2">
-        <p className="font-mono text-xs text-muted">
+    <article className="relative rounded-[12px] border border-navy/20 bg-[#fbfaf6] p-5 sm:p-6" aria-labelledby={`doc-${doc.id}`}>
+      <header className="mb-3 border-b border-navy/15 pb-3">
+        <p className="font-mono text-xs text-[#4a5778]">
           {doc.code} · {doc.kind.toUpperCase()} · {doc.date}
         </p>
-        <h3 id={`doc-${doc.id}`} className="text-lg font-bold">
+        <h3 id={`doc-${doc.id}`} className="font-display text-[1.25rem] leading-tight font-extrabold tracking-[-0.01em]">
           {doc.title}
         </h3>
-        <p className="text-sm text-muted">{doc.from}</p>
+        <p className="text-sm text-[#4a5778]">{doc.from}</p>
       </header>
       <div className="space-y-2 text-[0.95rem] leading-relaxed">
         {doc.blocks.map((block, bi) => {
@@ -40,7 +40,7 @@ export function DocViewer({ doc, mode }: { doc: EvidenceDoc; mode: Mode }) {
             case "row":
               return <p key={bi} className="flex flex-wrap gap-x-4 border-b border-navy/10 pb-1 font-mono text-sm">{content}</p>;
             case "meta":
-              return <p key={bi} className="text-sm text-muted">{content}</p>;
+              return <p key={bi} className="text-sm text-[#4a5778]">{content}</p>;
             default:
               return <p key={bi}>{content}</p>;
           }
@@ -60,8 +60,8 @@ function Fragment({ fragment, mode }: { fragment: EvidenceFragment; mode: Mode }
         type="button"
         aria-pressed={on}
         onClick={() => mode.onToggle(fragment.id)}
-        className={`inline rounded-[2px] px-0.5 text-left decoration-2 underline-offset-4 transition-colors ${
-          on ? "bg-sun underline decoration-navy" : "underline decoration-dotted decoration-navy/40 hover:bg-sky-2"
+        className={`inline rounded-[4px] px-0.5 text-left decoration-2 underline-offset-4 transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2b640] ${
+          on ? "bg-sun underline decoration-navy" : "underline decoration-dotted decoration-navy/40 hover:bg-[#e3eef8]"
         }`}
       >
         {fragment.text}
@@ -82,7 +82,7 @@ function Fragment({ fragment, mode }: { fragment: EvidenceFragment; mode: Mode }
   const label = { hit: "Found", missed: "Missed evidence", noise: "Not evidence", ignored: "Correctly ignored" }[verdict];
   const Icon = verdict === "hit" ? Check : verdict === "ignored" ? Minus : X;
   return (
-    <span className={`my-1 block border-l-4 px-2 py-1 ${style}`}>
+    <span className={`my-1 block rounded-r-[6px] border-l-4 px-2 py-1 ${style}`}>
       <span>{fragment.text}</span>
       <span className="mt-1 flex items-start gap-1.5 text-sm text-navy">
         <Icon size={16} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />

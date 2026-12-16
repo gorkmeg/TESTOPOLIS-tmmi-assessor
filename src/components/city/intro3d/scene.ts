@@ -1,6 +1,6 @@
 /**
  * TESTOPOLIS intro scene: a warm close-up of the NOVA campus entrance with chunky
- * TESTOPOLIS letters lying on the plaza, Alex standing beside them and a small QA drone
+ * TESTOPOLIS letters lying on the plaza and a small QA drone
  * scanning the letters. Loaded lazily by IntroScene3D.
  */
 import * as THREE from "three";
@@ -79,8 +79,6 @@ interface Layout {
   letters: THREE.Group;
   halfW: number;
   halfD: number;
-  alex: THREE.Vector3;
-  alexRot: number;
   fitW: number;
   fitD: number;
 }
@@ -91,8 +89,6 @@ export class IntroScene {
   private camera = new THREE.PerspectiveCamera(30, 1, 1, 500);
   private layouts: { wide: Layout; tall: Layout };
   private layout: Layout;
-  private alex = new THREE.Group();
-  private alexBody = new THREE.Group();
   private drone = new THREE.Group();
   private beam: THREE.Mesh;
   private scanSpot: THREE.Mesh;
@@ -141,7 +137,6 @@ export class IntroScene {
     this.buildGround();
     this.layouts = { wide: this.buildLetters(["TESTOPOLIS"]), tall: this.buildLetters(["TESTO", "POLIS"]) };
     this.layout = this.layouts.wide;
-    this.buildAlex();
     const { beam, spot, ring } = this.buildDrone();
     this.beam = beam;
     this.scanSpot = spot;
@@ -234,86 +229,9 @@ export class IntroScene {
       letters: group,
       halfW,
       halfD,
-      alex: tall ? new THREE.Vector3(halfW + 1.2, 0, halfD + 1.6) : new THREE.Vector3(halfW + 4.2, 0, 1.8),
-      alexRot: tall ? -0.45 : -0.6,
-      fitW: tall ? halfW * 2 + 9 : halfW * 2 + 22,
+      fitW: tall ? halfW * 2 + 6 : halfW * 2 + 16,
       fitD: tall ? halfD * 2 + 10 : halfD * 2 + 8,
     };
-  }
-
-  private buildAlex(): void {
-    const g = this.alexBody;
-    const skin = flat("#E2A97E", { flatShading: false, roughness: 0.7 });
-    const jacket = flat(WARM.yellow, { roughness: 0.65 });
-    const jacketDark = flat("#D99A23", { roughness: 0.7 });
-    const navy = flat(WARM.navy, { roughness: 0.7 });
-    const hair = flat("#3A2A22", { flatShading: false, roughness: 0.8 });
-    const shirt = flat("#FBFAF6");
-    const add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rx = 0, ry = 0, rz = 0) => {
-      const mesh = new THREE.Mesh(geo, m);
-      mesh.position.set(x, y, z);
-      mesh.rotation.set(rx, ry, rz);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      g.add(mesh);
-      return mesh;
-    };
-    // legs and shoes
-    for (const sx of [-1, 1]) {
-      add(new RoundedBoxGeometry(0.62, 1.5, 0.7, 2, 0.18), navy, sx * 0.4, 0.95, 0);
-      add(new RoundedBoxGeometry(0.72, 0.38, 1.0, 2, 0.15), flat("#26324A"), sx * 0.4, 0.2, 0.12);
-    }
-    // jacket body with an open front
-    add(new RoundedBoxGeometry(1.75, 1.85, 1.15, 3, 0.4), jacket, 0, 2.55, 0);
-    add(new RoundedBoxGeometry(0.42, 1.5, 0.1, 2, 0.05), shirt, 0, 2.6, 0.56);
-    add(new RoundedBoxGeometry(1.8, 0.22, 1.2, 2, 0.1), jacketDark, 0, 1.68, 0);
-    // arms: the left hangs, the right holds the clipboard in front
-    add(new RoundedBoxGeometry(0.5, 1.5, 0.55, 2, 0.22), jacket, -1.1, 2.45, 0, 0, 0, 0.12);
-    add(new THREE.SphereGeometry(0.26, 10, 8), skin, -1.22, 1.62, 0);
-    add(new RoundedBoxGeometry(0.5, 1.25, 0.55, 2, 0.22), jacket, 1.0, 2.55, 0.42, -0.95, 0, -0.2);
-    add(new THREE.SphereGeometry(0.26, 10, 8), skin, 0.65, 2.2, 1.05);
-    // clipboard
-    const board = new THREE.Group();
-    board.position.set(0.45, 2.45, 1.0);
-    board.rotation.set(-0.55, 0, 0);
-    const b1 = new THREE.Mesh(new RoundedBoxGeometry(1.15, 1.45, 0.1, 2, 0.04), flat(WARM.woodDark));
-    const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.15, 0.04), flat("#FFFFFF"));
-    b2.position.set(0, -0.06, 0.06);
-    const b3 = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.18, 0.12, 2, 0.04), flat("#8D97A8"));
-    b3.position.set(0, 0.68, 0.06);
-    const lines = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.05, 0.05), flat(WARM.teal));
-    lines.position.set(0, 0.2, 0.08);
-    const lines2 = lines.clone();
-    lines2.position.y = -0.1;
-    const check = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.05, 0.05), flat(WARM.coral));
-    check.position.set(-0.12, -0.38, 0.08);
-    board.add(b1, b2, b3, lines, lines2, check);
-    board.traverse((o) => {
-      o.castShadow = true;
-    });
-    g.add(board);
-    // big toy head
-    add(new THREE.CylinderGeometry(0.34, 0.4, 0.4, 10), skin, 0, 3.6, 0);
-    const head = add(new THREE.SphereGeometry(1.08, 20, 16), skin, 0, 4.55, 0);
-    head.scale.set(1, 0.96, 0.95);
-    const cap = add(new THREE.SphereGeometry(1.14, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), hair, 0, 4.62, -0.06, -0.28);
-    cap.scale.set(1, 1, 0.98);
-    add(new THREE.SphereGeometry(0.36, 10, 8), hair, 0.55, 5.25, 0.45);
-    for (const sx of [-1, 1]) {
-      add(new THREE.SphereGeometry(0.11, 8, 6), navy, sx * 0.36, 4.55, 0.98);
-      add(new THREE.SphereGeometry(0.17, 8, 6), flat("#F09A86", { flatShading: false }), sx * 0.62, 4.28, 0.82);
-    }
-    add(new THREE.TorusGeometry(0.17, 0.045, 6, 12, Math.PI), navy, 0, 4.24, 1.0, 0, 0, Math.PI);
-    // NOVA badge
-    add(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 12), flat(WARM.teal), -0.5, 3.0, 0.6, Math.PI / 2);
-
-    // soft contact shadow
-    const blob = new THREE.Mesh(new THREE.CircleGeometry(1.5, 20), new THREE.MeshBasicMaterial({ color: "#A55A1E", transparent: true, opacity: 0.28, depthWrite: false }));
-    blob.rotation.x = -Math.PI / 2;
-    blob.position.y = 0.36;
-    this.alex.add(blob, g);
-    this.alex.scale.setScalar(1.55);
-    this.scene.add(this.alex);
   }
 
   private buildDrone(): { beam: THREE.Mesh; spot: THREE.Mesh; ring: THREE.Mesh } {
@@ -410,7 +328,7 @@ export class IntroScene {
       B.block(blockMats[i % blockMats.length], w, h, 8 + rng() * 8, x, 0, z);
     }
 
-    // crates by Alex
+    // crates beside the plaza
     const crate = flat(WARM.wood);
     const crateDark = flat(WARM.woodDark);
     const crateSpots: [number, number, number, number][] = [
@@ -569,8 +487,6 @@ export class IntroScene {
     this.layouts.wide.letters.visible = next === this.layouts.wide;
     this.layouts.tall.letters.visible = next === this.layouts.tall;
     this.layout = next;
-    this.alex.position.copy(next.alex);
-    this.alex.rotation.y = next.alexRot;
     this.camera.aspect = aspect;
     this.camera.updateProjectionMatrix();
     this.dirty = true;
@@ -582,12 +498,12 @@ export class IntroScene {
     const el = (aspect0(this.w, this.h) < 1.05 ? 40 : 33) * (Math.PI / 180);
     const half = Math.tan(((this.camera.fov / 2) * Math.PI) / 180);
     const aspect = this.w / this.h;
-    // distance that fits the letters plus Alex horizontally and vertically
+    // distance that fits the letters horizontally and vertically
     const distW = L.fitW / 2 / (half * aspect);
     const distH = (L.fitD * Math.sin(el)) / 2 / half;
-    const dist = Math.max(distW, distH) * (aspect < 1.05 ? 1.0 : 1.05);
+    const dist = Math.max(distW, distH) * (aspect < 1.05 ? 1.0 : 1.2);
     // The HUD covers the lower part of the screen; aim below the letters so they sit high.
-    const lift = aspect < 1.05 ? 0.42 : 0.22;
+    const lift = aspect < 1.05 ? 0.36 : 0.22;
     const tx = this.sway.x * 1.6;
     const tz = L.halfD * 0 + dist * half * lift * 1.25;
     this.camera.position.set(tx, Math.sin(el) * dist + this.sway.y * 1.2, Math.cos(el) * dist + tz);
@@ -640,14 +556,10 @@ export class IntroScene {
     if (!this.reduced) {
       this.t += dt;
       this.sway.lerp(this.pointer, Math.min(1, dt * 2));
-      this.alexBody.position.y = Math.abs(Math.sin(this.t * 1.8)) * 0.12;
-      this.alexBody.rotation.z = Math.sin(this.t * 0.9) * 0.025;
       this.placeDrone(this.t);
       this.dirty = true;
     } else if (this.sway.lengthSq() > 0) {
       this.sway.set(0, 0);
-      this.alexBody.position.y = 0;
-      this.alexBody.rotation.z = 0;
       this.placeDrone(0.35);
       this.dirty = true;
     }

@@ -10,17 +10,17 @@ import { BUILDINGS } from "@/data/world";
 import { BADGES, MISSION_BADGE } from "@/game/rewards";
 import { missionScore } from "@/game/scoring";
 import { useGame } from "../game/GameProvider";
-import { Shell, WhenReady } from "../game/Shell";
+import { ScreenFrame } from "../screens/ScreenFrame";
+import { BTN_HAIR_INK, KICKER } from "../screens/ui";
+import { CARD, PRIMARY, SUB } from "./skin";
 import { CompanyMeters } from "../game/CompanyMeters";
 import { RefChips } from "./RefChips";
 
 export function MissionResults({ missionId }: { missionId: MissionId }) {
   return (
-    <Shell title="Results">
-      <WhenReady>
-        <Results missionId={missionId} />
-      </WhenReady>
-    </Shell>
+    <ScreenFrame title="Results">
+      <Results missionId={missionId} />
+    </ScreenFrame>
   );
 }
 
@@ -29,8 +29,11 @@ function Results({ missionId }: { missionId: MissionId }) {
   const mission = MISSIONS[missionId];
   if (state.missions[missionId].status !== "completed") {
     return (
-      <p className="mt-10 text-center">
-        This chapter is not finished yet. <Link className="underline" href={`/missions/${missionId}/`}>Go to the mission</Link>
+      <p className={`${CARD} mx-auto mt-14 max-w-lg p-6 text-center`}>
+        This chapter is not finished yet.{" "}
+        <Link className="font-bold underline underline-offset-4" href={`/missions/${missionId}/`}>
+          Go to the mission
+        </Link>
       </p>
     );
   }
@@ -40,25 +43,28 @@ function Results({ missionId }: { missionId: MissionId }) {
   const badge = BADGES[MISSION_BADGE[missionId]];
 
   return (
-    <div>
+    <div className="mx-auto max-w-[1200px] px-4 pt-8 sm:px-6 sm:pt-14">
       <motion.div
         initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="border-2 border-navy bg-sun p-5 shadow-[4px_4px_0_0_var(--navy)]"
+        transition={{ duration: 0.6, ease: [0.165, 0.84, 0.44, 1] }}
+        className="rounded-[14px] bg-sun p-6 text-navy sm:p-8"
       >
-        <p className="font-mono text-xs uppercase">Chapter {mission.chapter} complete · {BUILDINGS[mission.building].name}</p>
-        <h1 className="text-3xl font-extrabold">{mission.title}</h1>
+        <span className={KICKER}>
+          Chapter {mission.chapter} complete · {BUILDINGS[mission.building].name}
+        </span>
+        <h1 className="mt-2 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">{mission.title}</h1>
       </motion.div>
 
       <div className="mt-5 grid gap-4 md:grid-cols-3">
-        <section className="border-2 border-navy bg-paper-2 p-4">
-          <h2 className="flex items-center gap-2 font-display font-extrabold"><GraduationCap size={20} aria-hidden /> Learning</h2>
-          <p className="mt-1 text-4xl font-extrabold">{Math.round(score * 100)}%</p>
-          <p className="text-xs text-muted">Average score on this chapter&apos;s tasks. Practises: {mission.outcomes.map((o) => o).join(", ")}.</p>
+        <section className={`${CARD} p-5`}>
+          <h2 className="flex items-center gap-2 font-display text-[1.125rem] font-extrabold"><GraduationCap size={20} aria-hidden /> Learning</h2>
+          <p className="mt-2 font-display text-[3rem] leading-none font-extrabold tracking-[-0.03em] tabular-nums">{Math.round(score * 100)}%</p>
+          <p className="text-xs text-[#4a5778]">Average score on this chapter&apos;s tasks. Practises: {mission.outcomes.map((o) => o).join(", ")}.</p>
         </section>
-        <section className="border-2 border-navy bg-paper-2 p-4">
-          <h2 className="flex items-center gap-2 font-display font-extrabold"><Sparkles size={20} aria-hidden /> Rewards</h2>
-          <p className="mt-1 text-4xl font-extrabold">{state.rewards.xp} XP</p>
+        <section className={`${CARD} p-5`}>
+          <h2 className="flex items-center gap-2 font-display text-[1.125rem] font-extrabold"><Sparkles size={20} aria-hidden /> Rewards</h2>
+          <p className="mt-2 font-display text-[3rem] leading-none font-extrabold tracking-[-0.03em] tabular-nums">{state.rewards.xp} <span className="text-[1.25rem]">XP</span></p>
           <p className="mt-1 flex items-center gap-1 text-sm font-bold"><Award size={16} aria-hidden /> Badge: {badge.name}</p>
           {state.rewards.badges.includes("sharp-calls") && <p className="text-sm">+ {BADGES["sharp-calls"].name}</p>}
         </section>
@@ -67,19 +73,19 @@ function Results({ missionId }: { missionId: MissionId }) {
         </div>
       </div>
 
-      <section className="mt-6">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold"><Building2 size={20} aria-hidden /> Your tasks, reviewed</h2>
+      <section className="mt-10">
+        <h2 className="flex items-center gap-2 font-display text-[clamp(1.5rem,3vw,2.25rem)] font-extrabold tracking-[-0.02em] text-navy"><Building2 size={20} aria-hidden /> Your tasks, reviewed</h2>
         <ul className="mt-3 space-y-3">
           {steps.map((s) => {
             const r = state.results[s.id];
             return (
-              <li key={s.id} className="border-2 border-navy bg-paper-2 p-3">
+              <li key={s.id} className={`${CARD} p-4 sm:p-5`}>
                 <div className="flex justify-between gap-3">
-                  <p className="font-bold">{s.title}</p>
-                  <span className="font-mono">{r ? Math.round(r.score * 100) : 0}%</span>
+                  <p className="font-display text-[1.125rem] font-extrabold">{s.title}</p>
+                  <span className="font-display text-[1.25rem] font-extrabold tabular-nums">{r ? Math.round(r.score * 100) : 0}%</span>
                 </div>
-                <p className="text-sm">{s.why}</p>
-                {s.outcome && <p className="mt-1 text-xs text-muted">{s.outcome}: {OUTCOMES[s.outcome].text}</p>}
+                <p className={`mt-1 text-sm ${SUB}`}>{s.why}</p>
+                {s.outcome && <p className="mt-1 text-xs text-[#4a5778]">{s.outcome}: {OUTCOMES[s.outcome].text}</p>}
                 <RefChips refs={s.refs} />
               </li>
             );
@@ -87,18 +93,18 @@ function Results({ missionId }: { missionId: MissionId }) {
         </ul>
       </section>
 
-      <div className="mt-6 flex flex-wrap justify-end gap-3">
-        <Link href="/campus/" className="btn-ink bg-sky">Campus map</Link>
+      <div className="mt-8 flex flex-wrap justify-end gap-3">
+        <Link href="/campus/" className={BTN_HAIR_INK}>Campus map</Link>
         {nextId ? (
-          <Link href={`/missions/${nextId}/`} className="btn-ink bg-sun">
+          <Link href={`/missions/${nextId}/`} className={PRIMARY}>
             Next: Chapter {MISSIONS[nextId].chapter} <ArrowRight size={18} aria-hidden />
           </Link>
         ) : !state.postTest ? (
-          <Link href="/check/post/" className="btn-ink bg-sun">
+          <Link href="/check/post/" className={PRIMARY}>
             Take the final check <ArrowRight size={18} aria-hidden />
           </Link>
         ) : (
-          <Link href="/reports/" className="btn-ink bg-sun">Learning report</Link>
+          <Link href="/reports/" className={PRIMARY}>Learning report</Link>
         )}
       </div>
     </div>

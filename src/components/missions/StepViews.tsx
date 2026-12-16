@@ -13,6 +13,7 @@ import { useGame } from "../game/GameProvider";
 import { DocViewer } from "./DocViewer";
 import { Feedback } from "./Feedback";
 import { misconceptionsRevealed } from "@/game/scoring";
+import { PRIMARY, SOLID_INK, TILE, TILE_BAD, TILE_IDLE, TILE_OK, TILE_ON } from "./skin";
 
 type Answer = (a: StepAnswer) => string | undefined;
 
@@ -46,7 +47,7 @@ export function DialogueView({ step, flags }: { step: DialogueStep; flags: strin
               initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: reduceMotion ? 0 : i * 0.15 }}
-              className="border-y border-dashed border-navy/40 py-2 text-center italic text-muted"
+              className="rounded-full bg-[#eef4fb] px-4 py-2 text-center italic text-[#4a5778]"
             >
               {line.text}
             </motion.li>
@@ -62,9 +63,9 @@ export function DialogueView({ step, flags }: { step: DialogueStep; flags: strin
             className={`flex items-end gap-3 ${mine ? "flex-row-reverse" : ""}`}
           >
             <div className="shrink-0"><Portrait id={line.speaker === "alex" ? "alex" : line.speaker} size={56} /></div>
-            <div className="max-w-[38rem] border-2 border-navy bg-paper-2 px-4 py-2" style={{ boxShadow: `3px 3px 0 0 ${info.color}` }}>
-              <p className="text-xs font-bold" style={{ color: "var(--navy)" }}>
-                {info.name} <span className="font-normal text-muted">· {info.role}</span>
+            <div className={`max-w-[38rem] rounded-[14px] border border-navy/15 px-4 py-2.5 ${mine ? "rounded-br-[4px] bg-[#fdf0cf]" : "rounded-bl-[4px] bg-[#f4f7fb]"}`} style={{ borderLeft: mine ? undefined : `4px solid ${info.color}`, borderRight: mine ? `4px solid ${info.color}` : undefined }}>
+              <p className="text-[0.8125rem] font-bold text-navy">
+                {info.name} <span className="font-normal text-[#4a5778]">· {info.role}</span>
               </p>
               <p>{line.text}</p>
             </div>
@@ -79,24 +80,24 @@ export function DialogueView({ step, flags }: { step: DialogueStep; flags: strin
 export function BriefingView({ step }: { step: BriefingStep }) {
   return (
     <div>
-      <p className="mb-4 max-w-3xl">{step.note}</p>
+      <p className="mb-5 max-w-3xl text-[1.0625rem] leading-relaxed">{step.note}</p>
       <div className="grid gap-4 md:grid-cols-2">
         {step.processAreas.map((id) => {
           const pa = PROCESS_AREAS[id];
           return (
-            <section key={id} className="border-2 border-navy bg-paper-2 p-4">
-              <p className="font-mono text-xs text-muted">
+            <section key={id} className="rounded-[12px] bg-navy p-5 text-white">
+              <p className="font-mono text-xs text-[#c9d4e8]">
                 Process area {pa.number} · scope unit {pa.unit} · TMMi v2.0 p.{pa.pages[0]}–{pa.pages[1]}
               </p>
-              <h3 className="text-lg font-bold">{pa.name}</h3>
-              <p className="mt-1 text-sm">{pa.purpose}</p>
+              <h3 className="mt-1 font-display text-[1.375rem] leading-tight font-extrabold tracking-[-0.015em]">{pa.name}</h3>
+              <p className="mt-1 text-sm text-[#e4eaf4]">{pa.purpose}</p>
               <ul className="mt-3 space-y-2">
                 {pa.goals.map((g) => (
-                  <li key={g.id} className="border-l-4 border-sky pl-2 text-sm">
+                  <li key={g.id} className="border-l-4 border-sun pl-3 text-sm">
                     <strong>
                       {g.id} {g.title}
                     </strong>{" "}
-                    <span className="font-mono text-xs text-muted">p.{g.page}</span>
+                    <span className="font-mono text-xs text-[#c9d4e8]">p.{g.page}</span>
                     <br />
                     {g.summary}
                   </li>
@@ -129,7 +130,7 @@ export function EvidenceView({ step, result, onAnswer }: { step: EvidenceStep; r
 
   return (
     <div>
-      <p className="mb-3 max-w-3xl">{step.prompt}</p>
+      <p className="mb-4 max-w-3xl text-[1.0625rem] leading-relaxed">{step.prompt}</p>
       <div className="grid gap-4 lg:grid-cols-[14rem_1fr]">
         <div role="tablist" aria-label="Documents" className="flex gap-2 overflow-x-auto lg:flex-col">
           {step.documents.map((id) => {
@@ -141,7 +142,7 @@ export function EvidenceView({ step, result, onAnswer }: { step: EvidenceStep; r
                 role="tab"
                 aria-selected={active === id}
                 onClick={() => setActive(id)}
-                className={`flex min-w-44 items-start gap-2 border-2 border-navy p-2 text-left text-sm ${active === id ? "bg-sky" : "bg-paper-2 hover:bg-sky-2"}`}
+                className={`${TILE} flex min-w-44 items-start gap-2 p-2.5 text-left text-sm ${active === id ? "border-navy bg-navy text-white" : TILE_IDLE}`}
               >
                 <FileText size={18} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden />
                 <span>
@@ -162,11 +163,11 @@ export function EvidenceView({ step, result, onAnswer }: { step: EvidenceStep; r
       </div>
       {!done && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <p className="text-sm text-muted">
+          <p className="text-sm text-[#4a5778]">
             Click a sentence to flag it. Flagged: <strong>{flagged.size}</strong>. Read every document before you submit.
           </p>
           <button
-            className="btn-ink ml-auto bg-teal text-white"
+            className={`${SOLID_INK} ml-auto`}
             onClick={() => setError(onAnswer({ kind: "evidence", flagged: [...flagged] }))}
           >
             <Check size={18} aria-hidden /> Submit evidence
@@ -175,7 +176,7 @@ export function EvidenceView({ step, result, onAnswer }: { step: EvidenceStep; r
       )}
       <ErrorLine error={error} />
       {done && <Feedback step={step} score={result.score} revealed={[]} />}
-      {done && <p className="mt-2 text-sm text-muted">Tip: switch documents to see the notes on each sentence.</p>}
+      {done && <p className="mt-2 text-sm text-[#4a5778]">Tip: switch documents to see the notes on each sentence.</p>}
     </div>
   );
 }
@@ -213,18 +214,18 @@ export function SortView({ step, result, onAnswer }: { step: SortStep; result?: 
           onDragStart={(e) => e.dataTransfer.setData("text/plain", id)}
           onClick={() => !done && setPicked(picked === id ? null : id)}
           aria-pressed={picked === id}
-          className={`flex w-full items-start gap-2 border-2 border-navy p-2 text-left text-sm ${
-            picked === id ? "bg-sun" : done ? (ok ? "bg-[#d3efe9]" : "bg-[#fbe0d9]") : "bg-paper-2 hover:bg-sky-2"
+          className={`${TILE} flex w-full items-start gap-2 p-2.5 text-left text-sm ${
+            picked === id ? TILE_ON : done ? (ok ? TILE_OK : TILE_BAD) : TILE_IDLE
           } ${done ? "cursor-default" : "cursor-grab"}`}
         >
           {done ? (
             ok ? <Check size={16} className="mt-0.5 shrink-0" aria-label="Correct" /> : <X size={16} className="mt-0.5 shrink-0" aria-label="Incorrect" />
           ) : (
-            <GripVertical size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden />
+            <GripVertical size={16} className="mt-0.5 shrink-0 text-[#4a5778]" aria-hidden />
           )}
           <span>
             <span className="font-bold">{item.label}</span>
-            {item.detail && <span className="block text-xs text-muted">{item.detail}</span>}
+            {item.detail && <span className="block text-xs text-[#4a5778]">{item.detail}</span>}
             {done && (
               <span className="mt-1 block text-xs">
                 {!ok && <strong>Belongs in: {correctBucket}. </strong>}
@@ -239,21 +240,21 @@ export function SortView({ step, result, onAnswer }: { step: SortStep; result?: 
 
   return (
     <div>
-      <p className="mb-1 max-w-3xl">{step.prompt}</p>
+      <p className="mb-1 max-w-3xl text-[1.0625rem] leading-relaxed">{step.prompt}</p>
       {!done && (
-        <p className="mb-3 text-sm text-muted">Drag a card onto a column — or select a card, then select a column. Select a placed card to move it again.</p>
+        <p className="mb-3 text-sm text-[#4a5778]">Drag a card onto a column — or select a card, then select a column. Select a placed card to move it again.</p>
       )}
       {!done && (
         <ul
           aria-label="Cards to place"
-          className="mb-4 grid min-h-14 gap-2 border-2 border-dashed border-navy/40 p-2 sm:grid-cols-2 lg:grid-cols-3"
+          className="mb-4 grid min-h-14 gap-2 rounded-[12px] border-2 border-dashed border-navy/30 bg-[#f4f7fb] p-2.5 sm:grid-cols-2 lg:grid-cols-3"
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => place(e.dataTransfer.getData("text/plain"), null)}
         >
           {unplaced.map((i) => (
             <Card key={i.id} id={i.id} />
           ))}
-          {unplaced.length === 0 && <li className="text-sm text-muted">All cards placed.</li>}
+          {unplaced.length === 0 && <li className="text-sm text-[#4a5778]">All cards placed.</li>}
         </ul>
       )}
       <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${step.buckets.length > 4 ? 11 : 13}rem, 1fr))` }}>
@@ -265,17 +266,17 @@ export function SortView({ step, result, onAnswer }: { step: SortStep; result?: 
               aria-label={b.label}
               onDragOver={(e) => !done && e.preventDefault()}
               onDrop={(e) => !done && place(e.dataTransfer.getData("text/plain"), b.id)}
-              className="flex flex-col border-2 border-navy bg-sky-2"
+              className="flex flex-col overflow-hidden rounded-[12px] border border-navy/25 bg-[#eef4fb]"
             >
               <button
                 type="button"
                 disabled={done || !picked}
                 onClick={() => picked && place(picked, b.id)}
-                className="border-b-2 border-navy bg-paper-2 p-2 text-left enabled:hover:bg-sun disabled:cursor-default"
+                className="border-b border-navy/25 bg-navy p-3 text-left text-white transition-colors duration-200 enabled:hover:bg-sun enabled:hover:text-navy disabled:cursor-default focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#f2b640]"
               >
                 <span className="block font-bold">{b.label}</span>
-                {b.hint && <span className="block text-xs text-muted">{b.hint}</span>}
-                {picked && !done && <span className="block text-xs font-bold text-purple-ink">Place here</span>}
+                {b.hint && <span className="block text-xs text-[#c9d4e8]">{b.hint}</span>}
+                {picked && !done && <span className="mt-1 block text-xs font-bold text-sun">Place here</span>}
               </button>
               <ul className="flex min-h-20 flex-col gap-2 p-2">
                 {items.map((i) => (
@@ -288,11 +289,11 @@ export function SortView({ step, result, onAnswer }: { step: SortStep; result?: 
       </div>
       {!done && (
         <div className="mt-4 flex items-center gap-3">
-          <p className="text-sm text-muted">
+          <p className="text-sm text-[#4a5778]">
             {step.items.length - unplaced.length}/{step.items.length} placed
           </p>
           <button
-            className="btn-ink ml-auto bg-teal text-white"
+            className={`${SOLID_INK} ml-auto`}
             disabled={unplaced.length > 0}
             onClick={() => setError(onAnswer({ kind: "sort", placement }))}
           >
@@ -319,7 +320,7 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
     <div>
       <div className="flex items-start gap-3">
         {speaker && <div className="shrink-0"><Portrait id={speaker} size={64} /></div>}
-        <p className="max-w-3xl border-2 border-navy bg-paper-2 px-4 py-3 text-lg">{step.prompt}</p>
+        <p className="max-w-3xl rounded-[14px] rounded-tl-[4px] bg-navy px-5 py-4 text-[1.125rem] leading-relaxed text-white">{step.prompt}</p>
       </div>
       {step.documents && step.documents.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
@@ -329,7 +330,7 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
               type="button"
               aria-expanded={openDoc === id}
               onClick={() => setOpenDoc(openDoc === id ? null : id)}
-              className="flex items-center gap-1 border-2 border-navy bg-paper-2 px-2 py-1 text-sm hover:bg-sky-2"
+              className={`${TILE} flex min-h-11 items-center gap-1.5 px-3 py-1.5 text-sm ${openDoc === id ? TILE_ON : TILE_IDLE}`}
             >
               <FileText size={14} aria-hidden /> {EVIDENCE[id].code} {EVIDENCE[id].title}
             </button>
@@ -348,15 +349,15 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
             const isChosen = chosen === o.id;
             const tone = !done
               ? isChosen
-                ? "bg-sun"
-                : "bg-paper-2 hover:bg-sky-2"
+                ? TILE_ON
+                : TILE_IDLE
               : o.correctness === "best"
-                ? "bg-[#d3efe9]"
+                ? TILE_OK
                 : isChosen
-                  ? "bg-[#fbe0d9]"
-                  : "bg-paper-2 opacity-80";
+                  ? TILE_BAD
+                  : "border-navy/15 bg-[#f4f7fb]";
             return (
-              <label key={o.id} className={`flex cursor-pointer items-start gap-3 border-2 border-navy p-3 ${tone} ${done ? "cursor-default" : ""}`}>
+              <label key={o.id} className={`flex cursor-pointer items-start gap-3 rounded-[10px] border p-3.5 transition-colors duration-200 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#f2b640] ${tone} ${done ? "cursor-default" : ""}`}>
                 <input
                   type="radio"
                   name={step.id}
@@ -364,7 +365,7 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
                   disabled={done}
                   checked={isChosen}
                   onChange={() => setChoice(o.id)}
-                  className="mt-1 size-4 accent-[var(--purple)]"
+                  className="mt-1 size-4 accent-[#14213d]"
                 />
                 <span>
                   <span className="mr-1 font-mono text-xs">{String.fromCharCode(65 + i)}</span> {o.label}
@@ -383,7 +384,7 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
       {!done && (
         <div className="mt-4 flex">
           <button
-            className="btn-ink ml-auto bg-purple text-white"
+            className={`${PRIMARY} ml-auto`}
             disabled={!choice}
             onClick={() => choice && setError(onAnswer({ kind: "decision", optionId: choice }))}
           >
@@ -391,7 +392,7 @@ export function DecisionView({ step, result, onAnswer }: { step: DecisionStep; r
           </button>
         </div>
       )}
-      {!done && <p className="mt-2 text-right text-xs text-muted">Decisions are final and change what happens later at NOVA.</p>}
+      {!done && <p className="mt-2 text-right text-xs text-[#4a5778]">Decisions are final and change what happens later at NOVA.</p>}
       <ErrorLine error={error} />
       {done && <Feedback step={step} score={result.score} revealed={misconceptionsRevealed(step, result.answer, result.score)} />}
     </div>

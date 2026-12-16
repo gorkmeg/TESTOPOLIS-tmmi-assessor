@@ -18,9 +18,9 @@ export function Feedback({ step, score, revealed }: { step: InteractiveStep; sco
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25 }}
       aria-live="polite"
-      className={`mt-5 border-2 border-navy p-4 ${tone}`}
+      className={`mt-6 rounded-[12px] border border-navy/20 p-4 sm:p-5 ${tone}`}
     >
-      <p className="flex items-center gap-2 font-display text-lg font-bold">
+      <p className="flex items-center gap-2 font-display text-[1.25rem] font-extrabold tracking-[-0.01em]">
         <Lightbulb size={20} strokeWidth={1.75} aria-hidden /> Why — learning score {pct}%
       </p>
       <p className="mt-1">{step.why}</p>
@@ -29,7 +29,7 @@ export function Feedback({ step, score, revealed }: { step: InteractiveStep; sco
         const mc = MISCONCEPTIONS[id];
         if (!mc) return null;
         return (
-          <div key={id} className="mt-3 border-l-4 border-coral bg-paper-2 p-3">
+          <div key={id} className="mt-3 rounded-r-[8px] border-l-4 border-coral bg-white p-3">
             <p className="flex items-center gap-2 font-bold">
               <TriangleAlert size={18} strokeWidth={1.75} aria-hidden /> Common misconception: “{mc.belief}”
             </p>

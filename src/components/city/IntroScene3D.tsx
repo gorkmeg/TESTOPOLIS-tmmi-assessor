@@ -14,7 +14,7 @@ function detectWebGL(): boolean {
 }
 
 /**
- * Full-screen decorative intro scene (TESTOPOLIS letters, Alex and the QA drone).
+ * Full-screen decorative intro scene (TESTOPOLIS letters and the QA drone).
  * Purely visual: hidden from assistive tech; the page provides the real heading and controls.
  * Falls back to a flat warm backdrop when WebGL is unavailable.
  */

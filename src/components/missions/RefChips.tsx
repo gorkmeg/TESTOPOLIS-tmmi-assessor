@@ -11,7 +11,7 @@ export function RefChips({ refs }: { refs: TmmiRef[] }) {
         <li
           key={i}
           title={refTitle(r)}
-          className="flex items-center gap-1 rounded-sm border border-navy/40 bg-paper-2 px-1.5 py-0.5 font-mono text-[0.7rem]"
+          className="flex items-center gap-1 rounded-full border border-navy/25 bg-[#eef4fb] px-2.5 py-0.5 font-mono text-[0.75rem] text-navy"
         >
           <BookOpen size={12} strokeWidth={1.75} aria-hidden />
           {formatRef(r)}
