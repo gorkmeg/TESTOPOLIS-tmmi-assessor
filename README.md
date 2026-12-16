@@ -1,62 +1,24 @@
-# KumbaraPay Assessor
+# TESTOPOLIS — The Road to Quality
 
-KumbaraPay Assessor, SENG 440 dersi için geliştirilen, kanıta dayalı test süreci değerlendirmesini öğreten tek kişilik bir tarayıcı oyunudur. Oyun, TMMi v2.0 Seviye 2 kapsamındaki K1, K2 ve K3 ünitelerini ele alır. Yaklaşık 35–45 dakika sürer ve oyun dili İngilizcedir.
+An educational campus game about **TMMi v2.0 Level 2** (SENG 440 learning material). You are Alex, the new Process Improvement Manager at the fictional NOVA Technologies. Across five buildings and five chapters you review evidence, sort, decide and live with the consequences — learning Test Policy and Strategy, Implementation and Habit, Test Planning, Test Monitoring and Control, Test Design and Execution, and Test Environment.
 
-Kurgusal mobil cüzdan KumbaraPay’in 3.2 sürümünde bir ödeme hatası müşterilerin aynı faturayı iki kez ödemesine yol açar. Dış değerlendirici rolünde politika, test planı, e-posta, görüşme notu ve hata kayıtları dahil 12 belgeyi incelersin. Her hedef için belgeleri kanıt olarak seçer, bir not verir ve kararını gerekçelendirirsin.
+Scope units: K1 · K2 · K3. Play time: 30–45 minutes.
 
-## Oyunu açma
+## Run
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # engine, persistence, content-integrity tests
+npm run build      # static site in out/
+```
+Hosting under a sub-path (e.g. GitHub Pages): `NEXT_PUBLIC_BASE_PATH=/repo-name npm run build`.
 
-1. Proje klasörünü aç.
-2. `index.html` dosyasına çift tıklayarak güncel bir tarayıcıda aç.
-3. İstersen `P1` gibi bir katılımcı kodu gir ve **Start with the pre-test** düğmesine bas. Gerçek adını kullanma.
+## Docs
+- `docs/PROJECT_ANALYSIS.md` — decisions and course-requirement coverage
+- `docs/TMMI_CONTENT_MAP.md` — every goal/practice with v2.0 page numbers
+- `docs/LEARNING_DESIGN.md` — outcomes, alignment, misconceptions, answer key
+- `docs/TECHNICAL_ARCHITECTURE.md` — code structure
+- `docs/QA_REPORT.md` — test results
+- `CLAUDE.md` and `.claude/agents/` — multi-agent workflow
 
-`index.html` ve `content.js` aynı klasörde bulunmalıdır. Proje HTML, CSS ve JavaScript ile çalışır. Sunucu, paket kurulumu veya derleme adımı gerekmez. Google Fonts erişilemezse tarayıcı sistem yazı tipini kullanır.
-
-## Oyun akışı
-
-| Aşama | Yapılacaklar |
-| --- | --- |
-| Ön test | 10 çoktan seçmeli soruyu cevapla. Bu aşamada doğru cevaplar gösterilmez. |
-| Brifing | TMMi Seviye 2 süreç alanlarını, not ölçeğini ve değerlendirme kurallarını gözden geçir. |
-| Hedef görevleri | 10 hedefin her biri için kanıt seç, N/P/L/F notu ver ve gerekçeni işaretle. Yanıtını gönderdikten sonra seçimini uzman değerlendirmesiyle karşılaştır. |
-| Toplama görevi | Hedef notlarından 2.3 ve 2.4 süreç alanlarının notunu çıkar ve şirketin olgunluk seviyesini belirle. |
-| Değerlendirme raporu | Görev puanlarını, süreç alanı profilini ve karşılaştığın kavram yanılgılarını incele. |
-| Son test ve sonuçlar | Aynı 10 soruyu tekrar cevapla, açıklamaları oku ve ön test ile son test sonuçlarını LO1–LO5 öğrenme çıktıları bazında karşılaştır. |
-
-## Değerlendirme ve puanlama
-
-| Not | Anlamı |
-| --- | --- |
-| N — Not achieved | Karşılanmamış |
-| P — Partially achieved | Kısmen karşılanmış |
-| L — Largely achieved | Büyük ölçüde karşılanmış |
-| F — Fully achieved | Tam karşılanmış |
-
-Her hedef görevi 10 puandır. Anahtar kanıtlar 3, doğru not 4, doğru gerekçe 3 puan getirir. Uzman notuna bir basamak yakın not 1 puan getirir. İlgisiz her belge kanıt puanını 1 düşürür ve kanıt puanı en az 0 olur. Toplama görevi 10 puandır ve toplam görev puanı 110 üzerinden hesaplanır. Ön ve son test ayrı ayrı 10 üzerinden değerlendirilir.
-
-Oyunda süreç alanının notunu en düşük hedef notu belirler. Bir olgunluk seviyesine ulaşmak için o seviyedeki ve alt seviyelerdeki tüm süreç alanlarının L veya F olması gerekir. Kanıtları incelerken belgelerde tarif edilen uygulamanın gerçekten yürütüldüğünü gösteren kayıtları ara.
-
-## İlerleme ve pilot sonuçları
-
-Oyun varsayılan olarak açık temayla açılır. Üst çubuktaki **Dark mode** düğmesiyle koyu temaya geçebilir, aynı düğmeyle açık temaya dönebilirsin. Tema tercihi tarayıcıda saklanır.
-
-Tarayıcı yerel depolamaya izin veriyorsa oyun ilerlemesi otomatik kaydedilir. Oyunu aynı dosya veya adresten, aynı tarayıcı profiliyle tekrar açtığında giriş ekranı gelir. **Continue** kayıtlı aşamayı açar.
-
-Oyun sırasında üst çubuktaki **Home** giriş ekranını, **Back** bir önceki aşamayı açar.
-
-Sonuç ekranındaki **Copy results** düğmesi, katılımcı kodunu, süreyi, test cevaplarını ve görev puanlarını içeren JSON kaydını panoya kopyalar. Pano erişimi kısıtlıysa oyun sonuç metnini seçer ve elle kopyalayabilirsin. Pilot ekibiyle paylaşım kullanıcı tarafından yapılır.
-
-## Proje dosyaları
-
-| Dosya | İçerik |
-| --- | --- |
-| [index.html](index.html) | Ekranlar, stiller, oyun akışı, puanlama ve kayıt işlemleri |
-| [content.js](content.js) | Senaryo, kanıtlar, görevler, uzman geri bildirimleri ve test soruları |
-| [NASIL_OYNANIR.txt](NASIL_OYNANIR.txt) | Türkçe oyuncu kılavuzu ve eğitmen notları |
-| [DesignFile_DRAFT.md](DesignFile_DRAFT.md) | Öğrenme çıktıları, TMMi eşleştirme taslağı, cevap anahtarı ve pilot uygulama şablonu |
-
-Arayüzü veya oyun akışını değiştirmek için `index.html`, senaryoyu veya eğitim içeriğini düzenlemek için `content.js` dosyasını kullan.
-
-## Akademik teslim
-
-Kumbara Teknoloji, KumbaraPay ve vakadaki kişiler kurgusaldır. Eğitim içeriği ve TMMi eşleştirmeleri taslak durumundadır. Teslimden önce ekip, eşleştirmeleri TMMi v2.0 çerçevesiyle doğrulamalı, tasarım dosyasındaki yer tutucuları tamamlamalı ve yapay zekâ kullanımını ders kurallarına göre beyan etmelidir.
+NOVA Technologies, CareLink and all characters are fictional. Game scores are not TMMi or TAMAR ratings. TMMi® is a registered trademark of the TMMi Foundation.
