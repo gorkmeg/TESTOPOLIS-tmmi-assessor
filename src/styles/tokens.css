@@ -1,0 +1,92 @@
+/* TESTOPOLIS design tokens — owned by ui-ux-art-director. Base set by the Project Lead. */
+:root {
+  --navy: #14213d;
+  --navy-2: #26365c;
+  --sky: #bfd9f2;
+  --sky-2: #e3eff9;
+  --teal: #159a8c;
+  --teal-ink: #0d6e64;
+  --purple: #7b5cd6;
+  --purple-ink: #5a3fb0;
+  --sun: #f2b640;
+  --sun-ink: #8a5a00;
+  --coral: #e8634a;
+  --coral-ink: #b23e27;
+  --paper: #f4f1ea;
+  --paper-2: #fbfaf6;
+  --line: #14213d;
+  --muted: #55607a;
+  --grass: #cfe6c4;
+  --grass-2: #b5d6a6;
+
+  --shadow-hard: 3px 3px 0 0 var(--navy);
+  --shadow-soft: 0 1px 0 0 rgb(20 33 61 / 0.08), 0 8px 24px -12px rgb(20 33 61 / 0.25);
+  --radius-s: 4px;
+  --radius-m: 8px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Campus map (ui-ux-art-director) ---------- */
+:root {
+  --grass-3: #c6e0ba;
+  --road: #ede3cd;
+  --soil: #c9a77c;
+  --soil-2: #a9845a;
+  --gold: #f2b640;
+}
+
+.campus-map:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: -3px;
+}
+.campus-building:focus,
+.campus-building:focus-visible {
+  outline: none;
+}
+
+.campus-ctl {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--navy);
+  background: var(--paper-2);
+}
+.campus-ctl + .campus-ctl {
+  border-top: 2px solid var(--navy);
+}
+.campus-ctl:hover:not(:disabled) {
+  background: var(--sky-2);
+}
+.campus-ctl:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.campus-ctl:focus-visible {
+  outline-offset: -4px;
+}
+
+.campus-status {
+  flex: none;
+  border: 1.5px solid var(--navy);
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.35rem;
+  white-space: nowrap;
+}
+.campus-status--locked {
+  background: #e3e1dc;
+}
+.campus-status--available {
+  background: var(--sky);
+}
+.campus-status--in_progress {
+  background: #d9cff5;
+}
+.campus-status--completed {
+  background: var(--sun);
+}

@@ -1,62 +1,128 @@
-# KumbaraPay Assessor
+# TESTOPOLIS — The Road to Quality
 
-KumbaraPay Assessor, SENG 440 dersi için geliştirilen, kanıta dayalı test süreci değerlendirmesini öğreten tek kişilik bir tarayıcı oyunudur. Oyun, TMMi v2.0 Seviye 2 kapsamındaki K1, K2 ve K3 ünitelerini ele alır. Yaklaşık 35–45 dakika sürer ve oyun dili İngilizcedir.
+An educational 3D campus game about **TMMi v2.0 Level 2 (Managed)**, built as SENG 440 learning material.
 
-Kurgusal mobil cüzdan KumbaraPay’in 3.2 sürümünde bir ödeme hatası müşterilerin aynı faturayı iki kez ödemesine yol açar. Dış değerlendirici rolünde politika, test planı, e-posta, görüşme notu ve hata kayıtları dahil 12 belgeyi incelersin. Her hedef için belgeleri kanıt olarak seçer, bir not verir ve kararını gerekçelendirirsin.
+You play as the new **Process Improvement Manager** at **NOVA Technologies**, a fictional healthcare-software company. Its last release, CareLink 2.8, failed 3,000 patients. Your job is to rebuild how NOVA tests, one building and one decision at a time. Each building on the campus is a chapter. You work through it by reading evidence, sorting artefacts and making decisions, and you live with the consequences.
 
-## Oyunu açma
+- **Scope units:** K1 · K2 · K3, covering the TMMi v2.0 process areas 2.1–2.6
+- **Play time:** 30–45 minutes, solo
+- **Language:** English
 
-1. Proje klasörünü aç.
-2. `index.html` dosyasına çift tıklayarak güncel bir tarayıcıda aç.
-3. İstersen `P1` gibi bir katılımcı kodu gir ve **Start with the pre-test** düğmesine bas. Gerçek adını kullanma.
+---
 
-`index.html` ve `content.js` aynı klasörde bulunmalıdır. Proje HTML, CSS ve JavaScript ile çalışır. Sunucu, paket kurulumu veya derleme adımı gerekmez. Google Fonts erişilemezse tarayıcı sistem yazı tipini kullanır.
+## How to play
 
-## Oyun akışı
+1. **Opening screen.** Enter a learner code. Use a nickname or student code, not your real name. This code becomes your player name throughout the game.
+2. **Arrival check.** A short 10-question pre-test measures what you already know. Answers are not revealed here.
+3. **The campus.** The 3D campus is your hub.
+   - **Navigate:** drag to pan, scroll to zoom, and rotate 360° with right-drag or the Q/E keys.
+   - **Open a chapter:** click a building to open its mission.
+   - **Locked buildings:** they are shown with a lock. Hovering one tells you what unlocks it.
+4. **Missions.** Each mission is a sequence of steps:
+   - **Dialogue:** conversations with NOVA colleagues. Earlier choices change what they say.
+   - **Briefing:** a field guide to the process areas involved, with goal, practice and page references.
+   - **Evidence:** read real-looking company documents (strategy drafts, plans, logs, defect reports) and spot what is missing.
+   - **Sort:** place items into the right category, for example policy vs. strategy vs. indicator. This works by drag-and-drop or keyboard.
+   - **Decision:** choose what to do next. Every option gets feedback that explains why, citing the TMMi practice.
+5. **Results.** After each mission you see:
+   - your learning score;
+   - how NOVA's company stats (quality, morale, schedule, trust …) moved;
+   - the XP and badges you earned;
+   - the misconceptions you should revisit.
+6. **Final check.** After the last chapter, take the post-test and compare it with your arrival score on the **Reports** screen.
 
-| Aşama | Yapılacaklar |
-| --- | --- |
-| Ön test | 10 çoktan seçmeli soruyu cevapla. Bu aşamada doğru cevaplar gösterilmez. |
-| Brifing | TMMi Seviye 2 süreç alanlarını, not ölçeğini ve değerlendirme kurallarını gözden geçir. |
-| Hedef görevleri | 10 hedefin her biri için kanıt seç, N/P/L/F notu ver ve gerekçeni işaretle. Yanıtını gönderdikten sonra seçimini uzman değerlendirmesiyle karşılaştır. |
-| Toplama görevi | Hedef notlarından 2.3 ve 2.4 süreç alanlarının notunu çıkar ve şirketin olgunluk seviyesini belirle. |
-| Değerlendirme raporu | Görev puanlarını, süreç alanı profilini ve karşılaştığın kavram yanılgılarını incele. |
-| Son test ve sonuçlar | Aynı 10 soruyu tekrar cevapla, açıklamaları oku ve ön test ile son test sonuçlarını LO1–LO5 öğrenme çıktıları bazında karşılaştır. |
+The bottom navigation gives you **Map · Missions · Team · Reports**. Settings (reduced motion, reset progress) is in the top-right corner. Progress is saved automatically in your browser.
 
-## Değerlendirme ve puanlama
+## Chapters
 
-| Not | Anlamı |
-| --- | --- |
-| N — Not achieved | Karşılanmamış |
-| P — Partially achieved | Kısmen karşılanmış |
-| L — Largely achieved | Büyük ölçüde karşılanmış |
-| F — Fully achieved | Tam karşılanmış |
+| # | Building | Chapter | Main TMMi v2.0 process areas |
+|---|---|---|---|
+| 1 | Headquarters | *The Missing Strategy* | 2.1 Test Policy and Strategy · 2.6 Implementation and Habit |
+| 2 | Planning Center | *The Release Plan* | 2.2 Test Planning |
+| 3 | Team Office | *The Broken Team* | 2.6 Implementation and Habit · 2.3 Test Monitoring and Control · 2.2 |
+| 4 | Quality Lab | *The Quality Crisis* | 2.4 Test Design and Execution · 2.5 Test Environment · 2.3 |
+| 5 | Assessment Center | *The Quality Board* | Review of all six process areas |
 
-Her hedef görevi 10 puandır. Anahtar kanıtlar 3, doğru not 4, doğru gerekçe 3 puan getirir. Uzman notuna bir basamak yakın not 1 puan getirir. İlgisiz her belge kanıt puanını 1 düşürür ve kanıt puanı en az 0 olur. Toplama görevi 10 puandır ve toplam görev puanı 110 üzerinden hesaplanır. Ön ve son test ayrı ayrı 10 üzerinden değerlendirilir.
+Buildings unlock in order. Chapter 5 brings everything together in an informal, TAMAR-style review.
 
-Oyunda süreç alanının notunu en düşük hedef notu belirler. Bir olgunluk seviyesine ulaşmak için o seviyedeki ve alt seviyelerdeki tüm süreç alanlarının L veya F olması gerekir. Kanıtları incelerken belgelerde tarif edilen uygulamanın gerçekten yürütüldüğünü gösteren kayıtları ara.
+## Characters
 
-## İlerleme ve pilot sonuçları
+All characters are fictional colleagues, not official TMMi roles.
 
-Oyun varsayılan olarak açık temayla açılır. Üst çubuktaki **Dark mode** düğmesiyle koyu temaya geçebilir, aynı düğmeyle açık temaya dönebilirsin. Tema tercihi tarayıcıda saklanır.
+- **Sophia Reyes** — Project Manager, CareLink 3.0
+- **Lucas Moreau** — Test Lead
+- **Emma Lindqvist** — Software Tester
+- **David Okafor** — Business Analyst
+- **You** — Process Improvement Manager
 
-Tarayıcı yerel depolamaya izin veriyorsa oyun ilerlemesi otomatik kaydedilir. Oyunu aynı dosya veya adresten, aynı tarayıcı profiliyle tekrar açtığında giriş ekranı gelir. **Continue** kayıtlı aşamayı açar.
+## What you learn
 
-Oyun sırasında üst çubuktaki **Home** giriş ekranını, **Back** bir önceki aşamayı açar.
+The learning outcomes (LO1–LO5) and the misconceptions targeted (MC1–MC7) are listed in [`docs/LEARNING_DESIGN.md`](docs/LEARNING_DESIGN.md). In short, you learn to:
 
-Sonuç ekranındaki **Copy results** düğmesi, katılımcı kodunu, süreyi, test cevaplarını ve görev puanlarını içeren JSON kaydını panoya kopyalar. Pano erişimi kısıtlıysa oyun sonuç metnini seçer ve elle kopyalayabilirsin. Pilot ekibiyle paylaşım kullanıcı tarafından yapılır.
+- tell a test policy from a test strategy and from test performance indicators;
+- build a test plan from product risks, approach, estimates and schedule;
+- monitor progress against the plan and take corrective action;
+- derive test conditions and cases, execute them and manage incidents;
+- specify and control a test environment;
+- understand that Level 2 needs both practices *and* the habit to keep them (IH).
 
-## Proje dosyaları
+Every content item cites its **process area, goal, practice and printed page** in the TMMi Framework v2.0 (for example `TPL G1 P1.1, p.42`). The full map is in [`docs/TMMI_CONTENT_MAP.md`](docs/TMMI_CONTENT_MAP.md).
 
-| Dosya | İçerik |
-| --- | --- |
-| [index.html](index.html) | Ekranlar, stiller, oyun akışı, puanlama ve kayıt işlemleri |
-| [content.js](content.js) | Senaryo, kanıtlar, görevler, uzman geri bildirimleri ve test soruları |
-| [NASIL_OYNANIR.txt](NASIL_OYNANIR.txt) | Türkçe oyuncu kılavuzu ve eğitmen notları |
-| [DesignFile_DRAFT.md](DesignFile_DRAFT.md) | Öğrenme çıktıları, TMMi eşleştirme taslağı, cevap anahtarı ve pilot uygulama şablonu |
+> **Important:** game scores are *not* a TMMi or TAMAR maturity rating. An informal assessment gives no formal rating (TAMAR R1.3 p.6, p.9). Buildings are not process areas, and characters are not official roles.
 
-Arayüzü veya oyun akışını değiştirmek için `index.html`, senaryoyu veya eğitim içeriğini düzenlemek için `content.js` dosyasını kullan.
+## Run locally
 
-## Akademik teslim
+Requires Node 20+.
 
-Kumbara Teknoloji, KumbaraPay ve vakadaki kişiler kurgusaldır. Eğitim içeriği ve TMMi eşleştirmeleri taslak durumundadır. Teslimden önce ekip, eşleştirmeleri TMMi v2.0 çerçevesiyle doğrulamalı, tasarım dosyasındaki yer tutucuları tamamlamalı ve yapay zekâ kullanımını ders kurallarına göre beyan etmelidir.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm test           # engine, persistence and content-integrity tests (Vitest)
+npm run typecheck
+npm run lint
+npm run build      # static site in out/
+```
+
+To host under a sub-path (for example on GitHub Pages), build with:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/repo-name npm run build
+```
+
+## Tech
+
+- **Framework:** Next.js 16 (App Router, static export), React 19, TypeScript (strict), Tailwind 4.
+- **3D campus and intro scene:** Three.js. All geometry is procedural and no external models are used.
+- **Animation:** `motion`.
+- **Game engine:** a pure reducer, `applyAction(state, action)`, in `src/game/`. It handles scoring, unlocks, rewards, company stats and flags for conditional dialogue. Saves are versioned and validated in `localStorage`.
+- **Content:** fully data-driven in `src/data/`, covering missions, evidence, the test questions and the TMMi references.
+- **Accessibility:** keyboard play everywhere, focus management, reduced-motion support and contrast at WCAG AA or better.
+
+## Project structure
+
+```
+src/
+  app/            routes: intro, campus, missions, check (pre/post), team, reports, settings
+  components/     city (3D), campus HUD, missions (step views), screens, game
+  data/           TMMi references, missions, evidence, test, outcomes, world
+  game/           engine, scoring, progression, rewards, persistence (+ tests)
+  types/          shared contracts
+docs/             analysis, TMMi content map, learning design, architecture, QA report
+.claude/agents/   the multi-agent workflow definitions
+```
+
+## Docs
+
+- [`docs/PROJECT_ANALYSIS.md`](docs/PROJECT_ANALYSIS.md) — design decisions and how the course requirements are covered
+- [`docs/TMMI_CONTENT_MAP.md`](docs/TMMI_CONTENT_MAP.md) — every goal and practice, with v2.0 page numbers
+- [`docs/LEARNING_DESIGN.md`](docs/LEARNING_DESIGN.md) — outcomes, alignment, misconceptions and the answer key
+- [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md) — code structure
+- [`docs/QA_REPORT.md`](docs/QA_REPORT.md) — test results
+
+## AI use declaration
+
+This project was developed with the help of Claude Code (Anthropic), using a multi-agent workflow (see [`CLAUDE.md`](CLAUDE.md)). The team reviews and owns the TMMi mapping, evidence, expert answers and misconceptions.
+
+---
+
+NOVA Technologies, CareLink and all characters are fictional. TMMi® is a registered trademark of the TMMi Foundation.

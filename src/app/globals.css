@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-sky: var(--sky);
+  --color-sky-2: var(--sky-2);
+  --color-teal: var(--teal);
+  --color-teal-ink: var(--teal-ink);
+  --color-purple: var(--purple);
+  --color-purple-ink: var(--purple-ink);
+  --color-sun: var(--sun);
+  --color-sun-ink: var(--sun-ink);
+  --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-muted: var(--muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  font-size: calc(100% * var(--text-scale, 1));
+}
+
+body {
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* Paper grain: a quiet dotted ground used behind every screen. */
+.paper-ground {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgb(20 33 61 / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Ink button: flat fill, navy outline, hard offset shadow that collapses on press. */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-hard);
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  transition:
+    transform 120ms var(--ease-out),
+    box-shadow 120ms var(--ease-out),
+    background-color 120ms;
+}
+.btn-ink:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--navy);
+}
+.btn-ink:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--navy);
+}
+.btn-ink:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-hard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Headings that receive focus programmatically (screen-reader anchor) need no ring. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
