@@ -25,7 +25,7 @@ const PRIMARY = `inline-flex min-h-11 items-center justify-center gap-2 rounded-
 export function MissionsScreen() {
   const { state } = useGame();
   return (
-    <>
+    <div style={{ zoom: 0.85 }}>
       <div className="relative">
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 pt-10 sm:px-6 sm:pt-16">
           <span className={`${KICKER} text-[#33415f]`}>Mission journal · five chapters</span>
@@ -71,7 +71,7 @@ export function MissionsScreen() {
           ))}
         </ol>
       </div>
-    </>
+    </div>
   );
 }
 

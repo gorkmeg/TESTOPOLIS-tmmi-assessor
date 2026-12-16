@@ -37,7 +37,7 @@ function Hero() {
     <div className="relative">
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 pt-10 sm:px-6 sm:pt-16 print:pt-0">
         <span className={`${KICKER} text-[#33415f]`}>
-          Quality Day dossier · player <span className="whitespace-nowrap tracking-[0.12em] text-navy">{state.learnerCode ?? "Alex"}</span> · playing as Alex
+          Quality Day dossier · player <span className="whitespace-nowrap tracking-[0.12em] text-navy">{state.learnerCode ?? "You"}</span>
         </span>
         <div className="mt-2 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <h1 className="font-display text-[clamp(4rem,13.5vw,11.5rem)] leading-[0.82] font-extrabold tracking-[-0.055em] text-navy print:text-[3.5rem]">

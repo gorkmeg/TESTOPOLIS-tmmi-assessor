@@ -56,7 +56,7 @@ export const EVIDENCE: Record<string, EvidenceDoc> = {
         parts: [
           f(
             "e1-authority",
-            "Alex Novak joins as Process Improvement Manager and has my mandate and a budget for one extra test engineer this year.",
+            "Our new Process Improvement Manager has my mandate and a budget for one extra test engineer this year.",
             "Assigning authority for test process improvement and providing resources are governance practices of senior management.",
             [ref("IH", "G1", "P1.3"), ref("IH", "G1", "P1.4")],
           ),

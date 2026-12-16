@@ -56,10 +56,9 @@ function TopBar({ title }: { title: string }) {
 
         {ready && (
           <div className="ml-auto flex items-center gap-3 sm:gap-5">
-            <p className="hidden items-center gap-2 lg:flex" aria-label={`Player ${state.learnerCode ?? "Alex"}, playing as Alex`}>
+            <p className="hidden items-center gap-2 lg:flex" aria-label={`Player ${state.learnerCode ?? "You"}`}>
               <Gamepad2 size={20} strokeWidth={1.75} className="text-sun" aria-hidden />
-              <span aria-hidden className="font-display text-[1.15rem] font-extrabold">{state.learnerCode ?? "Alex"}</span>
-              <span aria-hidden className="text-[0.9375rem] text-[#c9d4e8]">as Alex</span>
+              <span aria-hidden className="font-display text-[1.15rem] font-extrabold">{state.learnerCode ?? "You"}</span>
             </p>
             <p className="flex items-baseline gap-1.5" aria-label={`${state.rewards.xp} experience points (game reward)`}>
               <Sparkles size={20} strokeWidth={1.75} className="self-center text-sun" aria-hidden />

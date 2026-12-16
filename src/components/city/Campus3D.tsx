@@ -106,7 +106,7 @@ export function Campus3D(props: Campus3DProps) {
         el.style.height = `${Math.round(r.h)}px`;
         // Slide the name tag down (within the building) when a HUD panel covers its spot.
         const cx = r.x + r.w / 2;
-        let minTop = 0;
+        let minTop = 80; // never above the top edge of the screen
         for (const a of avoid) if (cx + 100 > a.left && cx - 100 < a.right) minTop = Math.max(minTop, a.bottom + 44);
         const dy = Math.min(Math.max(0, minTop - r.y), Math.max(0, r.h - 20));
         el.style.setProperty("--tag-dy", `${Math.round(dy)}px`);

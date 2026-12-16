@@ -22,7 +22,7 @@ export const m1: Mission = {
       title: "First morning at NOVA",
       lines: [
         { speaker: "narrator", text: "Monday, 8:30. NOVA Technologies headquarters. The lobby screen still shows the CareLink 2.8 apology letter." },
-        { speaker: "sophia", text: "Alex, welcome. I'll be honest: the board wants to know why 3,000 patients got duplicate reminders, and nobody can explain what our testing is even for." },
+        { speaker: "sophia", text: "Welcome. I'll be honest: the board wants to know why 3,000 patients got duplicate reminders, and nobody can explain what our testing is even for." },
         { speaker: "lucas", text: "Every project asks me the same question from scratch. Some teams test, some don't, and each one invents its own rules." },
         { speaker: "alex", text: "Then let's start with the paper trail. What has NOVA already written down about testing?" },
         { speaker: "sophia", text: "Mira's email, an old wiki page, a dashboard and my all-hands notes. That's it. They're on your desk." },

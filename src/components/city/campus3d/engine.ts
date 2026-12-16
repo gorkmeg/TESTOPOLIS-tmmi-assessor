@@ -609,7 +609,7 @@ export class CampusEngine {
       for (const lx of [-s.halfW, s.halfW])
         for (const lz of [-s.halfD, s.halfD])
           // include headroom for the status pin / star so name tags sit above them
-          for (const y of [0, s.height + 10]) {
+          for (const y of [0, s.height + 2]) {
             v.set(s.x + lx * cos + lz * sin, y, s.z - lx * sin + lz * cos).project(this.camera);
             const px = (v.x * 0.5 + 0.5) * this.width;
             const py = (-v.y * 0.5 + 0.5) * this.height;
